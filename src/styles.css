@@ -1,1 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+/* '*' selecteert alle elementen ::before en ::after zijn pseudo-elementen en vallen dus niet onder '*' */
+*, *::before, *::after{
+    /* standaard telt de browser padding en border bovenop de breedte. een element met width 100% en padding: 1rem is dan breder dan zijn parent en loopt over. */
+    /* Met border-box zitten padding en border in de breedte die je opgeeft. */
+    box-sizing: border-box;
+}
+
+body{
+    /* verwijdert de standaard margin van de body zodat er geen witte rand rondom je body zit. */
+    margin: 0;
+}

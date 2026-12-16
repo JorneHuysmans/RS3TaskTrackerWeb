@@ -1,0 +1,16 @@
+:host {
+    display: grid;
+    grid-template-columns: 15rem 1fr; /* eerste kolom 15remm -> 1rem = basisgrootte van de tekst meestal 16px, tweede kolom 1fr (1 fraction) -> 1 kolom met de rest van de ruimte */
+    height: 100dvh; /* dvh -> dynamic view height is eigenlijk hetzelfde als view height (vh) maar op gsm's houdt het rekening het weg gaan en terug komen van adresbalk */
+}
+
+main {
+    overflow: auto;
+    min-width: 0;
+}
+
+app-page-header {
+    display: block;
+    position: sticky; /* blijft bovenaan staan als de content scrollt */
+    top: 0; /* is nodig in combinatie met sticky om gewenste gedrag te krijgen */
+}
