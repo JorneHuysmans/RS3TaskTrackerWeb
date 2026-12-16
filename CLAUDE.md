@@ -31,3 +31,14 @@ live countdown tot de volgende reset.
   **oké / niet oké / goed met kleine aanpassingen**, met korte uitleg.
 - Geen volledige stappenplannen of "doe dit, doe dat" tenzij ik erom vraag.
 - Antwoord in het Nederlands.
+
+## Dataopslag & hosting (beslist)
+- Alle opslag loopt via een abstracte `StorageService`, net zoals `JsonAppStateStore` achter een interface in de WPF-app.
+  Geen enkele component spreekt localStorage rechtstreeks aan.
+- **MVP:** localStorage, plus export/import van een JSON-bestand in hetzelfde formaat als `appstate.json` van de WPF-app.
+  Dat dient als backup en om bestaande WPF-data te importeren.
+- **Fase 2:** één Docker-container met de Angular-build en een kleine ASP.NET Core API. Die bewaart de data als JSON of SQLite
+  op een volume op schijf. De container start automatisch (`restart: unless-stopped`) en is bereikbaar via `http://rs3.localhost`.
+  Optioneel delen web en WPF dezelfde `appstate.json`, zolang ze niet tegelijk open staan.
+- **Later, optioneel:** dezelfde container naar een server of de cloud verhuizen, voor gebruik op andere toestellen.
+- **Waarom:** met alleen localStorage is alles weg als de browserdata gewist wordt of de pc geformatteerd wordt.
