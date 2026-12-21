@@ -7,3 +7,13 @@ export interface AppState {
   monthlies: TaskItem[];
   rollings: TaskItem[];
 }
+
+export function createDefaultAppState(): AppState {
+  return { 
+    lastResetCheck: new Date().toISOString(),
+    dailies: [],
+    weeklies: [],
+    monthlies: [],
+    rollings: []
+  }
+}
