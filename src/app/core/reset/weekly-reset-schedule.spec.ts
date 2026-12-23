@@ -1,18 +1,12 @@
 import { describe, it, expect } from 'vitest';
 
 import { WeeklyResetSchedule } from './weekly-reset-schedule';
-import { TaskItem } from '../../models/task-item.model';
+import { createTask } from '../../testing/test-data';
 import { DayOfWeek } from './reset-schedule';
 
 describe('Weekly reset (reset day: Wednesday)', () => {
   const schedule = new WeeklyResetSchedule(DayOfWeek.Wednesday);
-  const task: TaskItem = {
-    id: '1',
-    title: 'test',
-    notes: '',
-    isCompleted: true,
-    lastCompletedAt: null,
-  };
+  const task = createTask({ isCompleted: true });
 
   // The 'Z' after the date strings means UTC. Without it, Javascript reads the time as local time.
 

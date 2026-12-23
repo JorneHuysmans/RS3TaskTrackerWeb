@@ -1,17 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { TaskItem } from '../../models/task-item.model';
+import { createTask } from '../../testing/test-data';
 import { DailyResetSchedule } from './daily-reset-schedule';
 
 describe('Daily reset', () => {
   const schedule = new DailyResetSchedule();
-  const task: TaskItem = {
-    id: '1',
-    title: 'test',
-    notes: '',
-    isCompleted: true,
-    lastCompletedAt: null,
-  };
+  const task = createTask({ isCompleted: true });
 
   // The 'Z' after the date strings means UTC. Without it, Javascript reads the time as local time.
 
