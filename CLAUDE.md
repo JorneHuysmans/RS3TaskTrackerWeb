@@ -42,3 +42,11 @@ live countdown tot de volgende reset.
   Optioneel delen web en WPF dezelfde `appstate.json`, zolang ze niet tegelijk open staan.
 - **Later, optioneel:** dezelfde container naar een server of de cloud verhuizen, voor gebruik op andere toestellen.
 - **Waarom:** met alleen localStorage is alles weg als de browserdata gewist wordt of de pc geformatteerd wordt.
+
+## Later te doen (niet nodig voor de MVP)
+- **Foutafhandeling in `AppStateService`:** fouten van `load()` en `save()` worden nog niet opgevangen.
+  - Faalt `load()`, dan blijft `isLoaded` voor altijd `false` en toont de UI niets.
+  - Faalt `save()`, dan toont de UI de wijziging wel, maar is ze na een refresh weg.
+  - Ten laatste op te lossen bij fase 2, want API-calls falen veel vaker dan localStorage.
+- **Foutmeldingen in de UI:** toon een melding aan de gebruiker (bv. een toast of banner) als laden of opslaan mislukt,
+  of als een wijziging genegeerd wordt omdat de state nog niet geladen is. Nu komt dat hoogstens in de console, en daar kijkt een gewone gebruiker niet.
