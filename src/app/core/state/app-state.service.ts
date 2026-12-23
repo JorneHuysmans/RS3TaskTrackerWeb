@@ -3,10 +3,12 @@ import { AppStateStorage } from '../storage/app-state-storage';
 import { AppState, createDefaultAppState } from '../../models/app-state.model';
 import { TaskItem } from '../../models/task-item.model';
 import { TaskCategory } from '../../models/task-category.model';
+import { ResetService } from '../reset/reset.service';
 
 @Injectable({ providedIn: 'root' })
 export class AppStateService {
-  private readonly appStateStorage = inject(AppStateStorage);
+  private readonly _appStateStorage = inject(AppStateStorage);
+  private readonly _resetService = inject(ResetService);
   private readonly _appState = signal<AppState>(createDefaultAppState());
   private readonly _isLoaded = signal(false);
 
@@ -18,8 +20,11 @@ export class AppStateService {
   }
 
   private async loadState() {
-    this._appState.set(await this.appStateStorage.load());
+    this._appState.set(await this._appStateStorage.load());
+    this.applyResets();
     this._isLoaded.set(true);
+
+    setInterval(() => this.applyResets(), 1000);
   }
   addTask(taskTitle: string, taskNotes: string, category: TaskCategory): void {
     const task: TaskItem = {
@@ -34,18 +39,30 @@ export class AppStateService {
       // e.g. category = 'weeklies' -> state['weeklies'] is the same as state.weeklies
       // computed property name: { [category]: value } uses the value of 'category' as the key.
       // withouth the `[]` brackets, { category: value } would create a key literally named category.
-      // Together with the spread: copy the whole state and replace only the list which is identified by 'category'-variable. 
+      // Together with the spread: copy the whole state and replace only the list which is identified by 'category'-variable.
       return { ...appState, [category]: [...appState[category], task] };
     });
   }
   deleteTask(id: string): void {
-    this.updateAllLists(tasks => tasks.filter(task => task.id !== id));
+    this.updateAllLists((tasks) => tasks.filter((task) => task.id !== id));
   }
   editTask(id: string, updatedTitle: string, updatedNotes: string): void {
-    this.updateAllLists(tasks => tasks.map(task => task.id === id ? { ...task, title: updatedTitle, notes: updatedNotes } : task));
+    this.updateAllLists((tasks) =>
+      tasks.map((task) => (task.id === id ? { ...task, title: updatedTitle, notes: updatedNotes } : task)),
+    );
   }
   toggleTask(id: string): void {
-    this.updateAllLists(tasks => tasks.map(task => task.id === id ? { ...task, isCompleted: !task.isCompleted, lastCompletedAt: task.isCompleted ?  task.lastCompletedAt : new Date().toISOString()} : task));
+    this.updateAllLists((tasks) =>
+      tasks.map((task) =>
+        task.id === id
+          ? {
+              ...task,
+              isCompleted: !task.isCompleted,
+              lastCompletedAt: task.isCompleted ? task.lastCompletedAt : new Date().toISOString(),
+            }
+          : task,
+      ),
+    );
   }
   private updateAllLists(updateList: (tasks: TaskItem[]) => TaskItem[]): void {
     this.updateState((appState) => ({
@@ -53,15 +70,24 @@ export class AppStateService {
       dailies: updateList(appState.dailies),
       weeklies: updateList(appState.weeklies),
       monthlies: updateList(appState.monthlies),
-      rollings: updateList(appState.rollings)
+      rollings: updateList(appState.rollings),
     }));
   }
   private updateState(updater: (state: AppState) => AppState): void {
-    if(!this._isLoaded()){
+    if (!this._isLoaded()) {
       console.warn('State update ignored: app state is not loaded yet.');
       return;
     }
     this._appState.update((currAppState) => updater(currAppState));
-    this.appStateStorage.save(this._appState());
+    this._appStateStorage.save(this._appState());
+  }
+  private applyResets(): void {
+    const result = this._resetService.applyResets(this._appState(), new Date());
+    this._appState.set(result.state);
+
+    // applyResets will run every second, so only save when a task was actually reset.
+    if (result.anyReset) {
+      this._appStateStorage.save(result.state);
+    }
   }
 }
