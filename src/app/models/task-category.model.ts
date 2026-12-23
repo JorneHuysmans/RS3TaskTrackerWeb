@@ -1,0 +1,1 @@
+export type TaskCategory = 'dailies' | 'weeklies' | 'monthlies' | 'rollings'; 
