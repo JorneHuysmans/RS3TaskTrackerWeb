@@ -1,0 +1,23 @@
+:host {
+  /* Two backgrounds on top of each other, separated by a comma. The first one is on top.
+
+     1. radial-gradient = a soft gold glow. Think of a lamp hanging above the card:
+        - at 50% 0%: where the lamp hangs. 50% from the left is the middle of the card,
+          0% from the top is its top edge.
+        - 120% 60%: how far the light reaches from the lamp, as an oval.
+          Sideways: 120% of the width of the card. Down: 60% of the height of the card.
+        - oklch(... / 0.06): the color at the lamp. The same gold as --gold, but only 6% visible.
+        - transparent 60%: the light is completely gone at 60% of the way from the lamp to the
+          edge of that oval. Example: in a card of 400px high the oval reaches 240px down (60%),
+          so the light is gone at 144px (60% of 240px).
+
+     2. linear-gradient = from top to bottom (180deg), from --surface to a slightly darker color. */
+  background:
+    radial-gradient(120% 60% at 50% 0%, oklch(0.78 0.12 78 / 0.06), transparent 60%),
+    linear-gradient(180deg, var(--surface), oklch(0.19 0.014 58));
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  display: block;
+  padding: 1.125rem;
+}
