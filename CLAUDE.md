@@ -43,6 +43,55 @@ live countdown tot de volgende reset.
 - **Later, optioneel:** dezelfde container naar een server of de cloud verhuizen, voor gebruik op andere toestellen.
 - **Waarom:** met alleen localStorage is alles weg als de browserdata gewist wordt of de pc geformatteerd wordt.
 
+## UI-plan takenlijsten (MVP)
+Gebaseerd op versie A (Sidebar) van het layout-ontwerp. Begin met Dailies; de andere categorieën hergebruiken dezelfde componenten.
+
+### Componenten
+```
+app-page-header                 titel + optionele subtitel (bestaat al, nog leeg)
+router-outlet
+└─ tasks-page                   toont de takenlijsten in een responsive grid
+   └─ task-list                 één categorie; de enige die met AppStateService praat
+      └─ card                   enkel het kader, inhoud via <ng-content>
+         ├─ titel + countdown   bolletje + resterende tijd
+         ├─ progress-bar        "3/6", balk en percentage
+         ├─ kolomtitels         Task | Notes (gewone HTML in task-list)
+         ├─ task-row            één taak: tonen, togglen, bewerken
+         └─ "+ Add task"        opent onderaan task-form
+```
+- **Plaats:** `card`, `progress-bar` en `countdown` in `shared/`, want ze weten niets van taken.
+  `tasks-page`, `task-list`, `task-row` en `task-form` in `features/tasks/`.
+- **Dataflow:** alleen `task-list` gebruikt `AppStateService`. De componenten eronder krijgen data via `input()` en melden acties via `output()`.
+
+### Beslist
+- **`card` is een los kader**, geen `section`: zo is hij ook bruikbaar zonder titel. `task-list` bepaalt zelf de titel en de semantiek.
+- **Geen checkbox.** Klikken op de rij togglet de taak; een voltooide rij is groen. Het klikbare deel is een echte `<button>` met `aria-pressed`,
+  zodat toetsenbord en schermlezer ook werken.
+- **Geen drag & drop.** Volgorde zoals in de WPF-app: open taken eerst, voltooide onderaan, gesorteerd op `lastCompletedAt`.
+- **Kolomtitels zijn geen `task-row`.** Ze zijn niet klikbaar en hebben geen taak; ze delen enkel de kolomindeling.
+- **Kolommen blijven uitgelijnd** met één gedeelde indeling voor kolomtitels en rijen, met `minmax(0, 1fr)` in plaats van `1fr`.
+  Met `1fr` maakt een lang woord de kolom breder, en daardoor verspringt de scheidingslijn in het ontwerp.
+- **Formulier:** titel verplicht (niet enkel spaties), notities optioneel en over meerdere regels.
+  Knop pas actief als het formulier geldig is, plus een annuleerknop. Gemaakt met Signal Forms (stabiel sinds Angular 22).
+- **Bewerken:** inline, met een potloodknop rechts in de rij (minstens 2rem groot). De rij wordt dan vervangen door hetzelfde `task-form` als bij toevoegen,
+  ingevuld, met opslaan, annuleren en verwijderen. Eén rij tegelijk; Escape annuleert.
+- **Tijd voor de countdown:** `AppStateService` krijgt een readonly `now`-signal dat bij elke tik wordt bijgewerkt. Zo blijft er één ticker.
+
+### Niet vergeten
+- Lege lijst (melding, en 0% in plaats van delen door 0) en de toestand zolang `isLoaded` nog `false` is.
+- Rollings: geen gedeelde countdown bovenaan, wel een countdown per voltooide taak (`nextTaskReset`).
+- Countdown-formatter overnemen van `CountdownFormatter.cs`, met tests.
+- In het ontwerp resetten weeklies op maandag en ontbreken rollings. De regels in dit bestand gelden, niet die in het ontwerp.
+- Kleuren uit het ontwerp als CSS-variabelen in `styles.css`.
+
+### Volgorde
+1. CSS-variabelen, `page-header` en `card`.
+2. `task-list` met `task-row`: Dailies tonen en togglen.
+3. `task-form`: toevoegen.
+4. Bewerken en verwijderen.
+5. `progress-bar` en `countdown`.
+6. Weeklies, monthlies en rollings.
+
 ## Later te doen (niet nodig voor de MVP)
 - **Foutafhandeling in `AppStateService`:** fouten van `load()` en `save()` worden nog niet opgevangen.
   - Faalt `load()`, dan blijft `isLoaded` voor altijd `false` en toont de UI niets.
