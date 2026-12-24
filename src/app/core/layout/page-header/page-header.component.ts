@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,7 @@ import { Component } from '@angular/core';
   styleUrl: './page-header.component.css',
   templateUrl: './page-header.component.html',
 })
-export class PageHeaderComponent {}
+export class PageHeaderComponent {
+  readonly heading = input.required<string>();
+  readonly subtitle = input<string>();
+}

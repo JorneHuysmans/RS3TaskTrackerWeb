@@ -1,0 +1,22 @@
+/* :host = the <app-page-header> element itself, so the box around the h1 and p.
+   The styles in this file only apply to this component, not to an h1 or p elsewhere. */
+:host {
+    /* Puts the children (h1 and p) next to each other. */
+    display: flex;
+    gap: 1.75rem;
+    /* Aligns the line the letters stand on, so the big and small text look level.
+       flex-end would align the boxes, which have extra space below the letters. */
+    align-items: baseline;
+    padding: 1rem;
+}
+
+h1 {
+    margin: 0;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+}
+
+p{
+    margin: 0;
+    color: var(--text-dim);
+}

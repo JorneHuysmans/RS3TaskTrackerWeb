@@ -1,16 +1,47 @@
+/* :host = the element of this component itself, here <app-root> (see index.html).
+   It is not the parent: it is the tag that Angular puts this component's HTML into. */
 :host {
     display: grid;
-    grid-template-columns: 15rem 1fr; /* eerste kolom 15remm -> 1rem = basisgrootte van de tekst meestal 16px, tweede kolom 1fr (1 fraction) -> 1 kolom met de rest van de ruimte */
-    height: 100dvh; /* dvh -> dynamic view height is eigenlijk hetzelfde als view height (vh) maar op gsm's houdt het rekening het weg gaan en terug komen van adresbalk */
+    /* Two columns: the sidebar is 15rem wide, main gets the rest.
+       1rem = the base text size of the browser, usually 16px.
+       1fr = one fraction (share) of the space that is left. */
+    grid-template-columns: 15rem 1fr;
+    /* Exactly as high as the screen. dvh (dynamic viewport height) is like vh,
+       but on phones it adapts when the address bar appears or disappears. */
+    height: 100dvh;
 }
 
+app-sidebar {
+    background: var(--bg-deep);
+    border-right: 1px solid var(--border);
+}
+
+/* Everything to the right of the sidebar: the page header with the content below it. */
 main {
-    overflow: auto;
+    display: grid;
+    /* Two rows:
+       - auto: the page header, as high as its own text needs.
+       - minmax(0, 1fr): the content, which gets all the height that is left.
+       minmax(min, max) sets the smallest and largest size of a row.
+       A plain 1fr means minmax(auto, 1fr): never smaller than what is inside it, so a long
+       list would make the row grow past the screen. With 0 as the minimum the row stays
+       within the screen and the list can scroll inside it. */
+    grid-template-rows: auto minmax(0, 1fr);
+    /* Same idea as the 0 in minmax, but for the width: main may become narrower than
+       what is inside it, so a long word can't push it wider than its column. */
     min-width: 0;
+    padding: 2rem;
+    /* From --surface at the top (180deg = downwards) to --bg, which is reached after 6rem. */
+    background: linear-gradient(180deg, var(--surface), var(--bg) 6rem);
+}
+
+/* The area below the page header, around <router-outlet>: it holds the page of the current route
+   (e.g. the task lists). Only this part should scroll, so the page header stays in place. */
+.content {
+    /* Shows a scrollbar only when the page is higher than this area. */
+    overflow: auto;
 }
 
 app-page-header {
-    display: block;
-    position: sticky; /* blijft bovenaan staan als de content scrollt */
-    top: 0; /* is nodig in combinatie met sticky om gewenste gedrag te krijgen */
+    border-bottom: 1px solid var(--border);
 }
