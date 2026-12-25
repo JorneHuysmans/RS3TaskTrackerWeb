@@ -51,23 +51,25 @@ Gebaseerd op versie A (Sidebar) van het layout-ontwerp. Begin met Dailies; de an
 app-page-header                 titel + optionele subtitel (bestaat al, nog leeg)
 router-outlet
 └─ tasks-page                   toont de takenlijsten in een responsive grid
-   └─ task-list                 één categorie; de enige die met AppStateService praat
+   └─ task-panel                één categorie; de enige die met AppStateService praat
       └─ card                   enkel het kader, inhoud via <ng-content>
          ├─ titel + countdown   bolletje + resterende tijd
          ├─ progress-bar        "3/6", balk en percentage
-         ├─ kolomtitels         Task | Notes (gewone HTML in task-list)
+         ├─ kolomtitels         Task | Notes (gewone HTML in task-panel)
          ├─ task-row            één taak: tonen, togglen, bewerken
          └─ "+ Add task"        opent onderaan task-form
 ```
 - **Plaats:** `card`, `progress-bar` en `countdown` in `shared/`, want ze weten niets van taken.
-  `tasks-page`, `task-list`, `task-row` en `task-form` in `features/tasks/`.
-- **Dataflow:** alleen `task-list` gebruikt `AppStateService`. De componenten eronder krijgen data via `input()` en melden acties via `output()`.
+  `tasks-page`, `task-panel`, `task-row` en `task-form` in `features/tasks/`.
+- **Dataflow:** alleen `task-panel` gebruikt `AppStateService`. De componenten eronder krijgen data via `input()` en melden acties via `output()`.
 
 ### Beslist
-- **`card` is een los kader**, geen `section`: zo is hij ook bruikbaar zonder titel. `task-list` bepaalt zelf de titel en de semantiek.
+- **`card` is een los kader**, geen `section`: zo is hij ook bruikbaar zonder titel. `task-panel` bepaalt zelf de titel en de semantiek.
 - **Geen checkbox.** Klikken op de rij togglet de taak; een voltooide rij is groen. Het klikbare deel is een echte `<button>` met `aria-pressed`,
   zodat toetsenbord en schermlezer ook werken.
 - **Geen drag & drop.** Volgorde zoals in de WPF-app: open taken eerst, voltooide onderaan, gesorteerd op `lastCompletedAt`.
+- **`task-panel` is het hele paneel van één categorie**, niet enkel de rijen: ook titel, countdown en progress-bar. `tasks-page` toont er één, of vier bij een overview.
+  De rijen zijn een `@for` in `task-panel`, zonder aparte component, zodat een klik maar één keer doorgegeven wordt.
 - **Kolomtitels zijn geen `task-row`.** Ze zijn niet klikbaar en hebben geen taak; ze delen enkel de kolomindeling.
 - **Kolommen blijven uitgelijnd** met één gedeelde indeling voor kolomtitels en rijen, met `minmax(0, 1fr)` in plaats van `1fr`.
   Met `1fr` maakt een lang woord de kolom breder, en daardoor verspringt de scheidingslijn in het ontwerp.
@@ -86,7 +88,7 @@ router-outlet
 
 ### Volgorde
 1. CSS-variabelen, `page-header` en `card`.
-2. `task-list` met `task-row`: Dailies tonen en togglen.
+2. `task-panel` met `task-row`: Dailies tonen en togglen.
 3. `task-form`: toevoegen.
 4. Bewerken en verwijderen.
 5. `progress-bar` en `countdown`.
