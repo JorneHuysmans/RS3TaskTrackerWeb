@@ -1,6 +1,9 @@
-
 .tasks {
     display: flex;
     flex-direction: column;
     gap: 6px;
+}
+
+app-card {
+    max-width: 48rem;
 }
