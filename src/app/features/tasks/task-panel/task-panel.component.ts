@@ -13,7 +13,23 @@ import { CardComponent } from '../../../shared/card/card.component';
 export class TaskPanelComponent {
   private readonly appstateService = inject(AppStateService);
   readonly category = input.required<TaskCategory>();
-  readonly taskList = computed(() => this.appstateService.appState()[this.category()]);
+  readonly taskList = computed(() => {
+    const list = [...this.appstateService.appState()[this.category()]];
+    list.sort((a, b) => {
+      if (a.isCompleted && !b.isCompleted) {
+        return 1;
+      } else if (!a.isCompleted && b.isCompleted) {
+        return -1;
+      }
+      // both are not completed so keep original order.
+      if (!a.isCompleted) {
+        return 0;
+      }
+      // ?? '' -> failsafe if a task that is completed would not have a lastCompletedAt value
+      return (a.lastCompletedAt ?? '').localeCompare(b.lastCompletedAt ?? '');
+    });
+    return list;
+  });
 
   onToggle(id: string) {
     this.appstateService.toggleTask(id);
