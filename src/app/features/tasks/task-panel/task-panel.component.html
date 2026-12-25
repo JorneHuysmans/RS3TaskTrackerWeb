@@ -1,3 +1,8 @@
-@for (task of taskList(); track task.id) {
-}
+<app-card>
+  <div class="tasks">
+    @for (task of taskList(); track task.id) {
+      <app-task-row [taskItem]="task" (toggle)="onToggle($event)" />
+    }
+  </div>
+</app-card>
 <!-- Possibly @empty {} block to show some text when no tasks are in the list. e.g. No daily tasks yet. Add one with the button below. -->

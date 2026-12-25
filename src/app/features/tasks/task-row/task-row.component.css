@@ -1,0 +1,54 @@
+
+button {
+    /* A button doesn't inherit these by itself, so take them from the parent. */
+    font: inherit;
+    color: inherit;
+    background: var(--surface); 
+    border: 1px solid var(--border); 
+    border-radius: var(--r-md);
+    padding: 0.75rem 1.25rem;
+    /* Show the hand, so it is clear that you can click. */
+    cursor: pointer;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    width: 100%;
+    text-align: left;
+    gap: 1.5rem;
+
+    /* A browser normally does not break up a word into multiple lines, with break-word on overflow-wrap it does. */
+    overflow-wrap: break-word;
+}
+
+button:hover {
+    background: var(--surface-hover);
+    border: 1px solid var(--border-strong);
+}
+
+button:hover .taskNotes {
+    border-left: 1px solid var(--border-strong);
+}
+
+button.completed {
+    background: var(--moss-bg);
+    border: 1px solid var(--moss-deep);
+    color: var(--moss-text);
+}
+
+button.completed:hover{
+    background: var(--moss-bg-hover);
+}
+
+button.completed .taskNotes {
+    color: var(--moss-text-dim);
+    border-left: 1px solid var(--moss-deep);
+}
+
+.taskNotes {
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 0.85rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--border);
+}
+
