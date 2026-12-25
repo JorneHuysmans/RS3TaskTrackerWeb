@@ -26,6 +26,7 @@ Fixes #<number>
 - **Language:** English, even when the conversation is in Dutch.
 - **Title:** imperative mood ("Add", not "Added"), specific, no period at the end.
 - **Description:** usually 2 to 5 lines, wrapped at about 72 characters, in plain language.
+- **Reason:** give the concrete reason for the change itself. Never refer to the WPF app ("like in the WPF app"): this is a separate project that goes its own way.
 - **Fixes line:** include it only when the user says the commit fixes a GitHub issue. The user provides the number; ask for it if it is missing.
 - **End of message:** the description or the Fixes line is the last line. The user wants no `Co-Authored-By` or other attribution lines.
 
