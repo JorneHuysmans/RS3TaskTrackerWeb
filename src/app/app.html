@@ -1,7 +1,11 @@
 <app-sidebar />
 <main>
-  <app-page-header heading="Dailies" subtitle="Track daily activities - auto-reset included" />
+  <!-- pageData() is undefined while the app is starting. 'as page' gives the value a short name to use below. -->
+  @if (pageData(); as page) {
+    <app-page-header [heading]="page.heading" [subtitle]="page.subtitle" />
+  }
   <div class="content">
+    <!-- The router puts the page of the current route here, e.g. tasks-page. -->
     <router-outlet />
   </div>
 </main>

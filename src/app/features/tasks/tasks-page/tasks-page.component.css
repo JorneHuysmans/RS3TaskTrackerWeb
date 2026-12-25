@@ -1,0 +1,5 @@
+/* The space around the panels. It is set here and not on the card, so the card stays reusable. */
+:host {
+  display: block;
+  padding: 1.25rem 1.875rem;
+}
