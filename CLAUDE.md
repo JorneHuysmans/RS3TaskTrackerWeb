@@ -23,7 +23,6 @@ live countdown tot de volgende reset.
 ## Aanpak
 - **MVP eerst.** Houd de scope klein, maar maak geen keuzes die latere uitbreidingen
   blokkeren (bv. responsive layout: gebruik flexbox/grid, geen vaste pixelbreedtes).
-- Dataopslag is nog niet beslist.
 - Ik wil iets bijleren, dus leg kort uit *waarom*, niet alleen *wat*.
 
 ## Samenwerken
@@ -48,7 +47,7 @@ Gebaseerd op versie A (Sidebar) van het layout-ontwerp. Begin met Dailies; de an
 
 ### Componenten
 ```
-app-page-header                 titel + optionele subtitel (bestaat al, nog leeg)
+app-page-header                 titel + optionele subtitel, komen van de route
 router-outlet
 └─ tasks-page                   toont de takenlijsten in een responsive grid
    └─ task-panel                één categorie; de enige die met AppStateService praat
@@ -64,6 +63,9 @@ router-outlet
 - **Dataflow:** alleen `task-panel` gebruikt `AppStateService`. De componenten eronder krijgen data via `input()` en melden acties via `output()`.
 
 ### Beslist
+- **Routes bepalen de pagina's.** Elke route in `app.routes.ts` heeft in `data` de titel, subtitel en categorieën. `tasks-page` toont een paneel per categorie.
+  Een nieuwe pagina is dus enkel een extra route. De homepage (lege URL) wordt de overview met alle lijsten.
+- **Op brede schermen scrollen enkel de taken** in de kaart; titel, progress-bar en kolomtitels blijven staan. Op een gsm scrollt de hele pagina (`.content`).
 - **`card` is een los kader**, geen `section`: zo is hij ook bruikbaar zonder titel. `task-panel` bepaalt zelf de titel en de semantiek.
 - **Geen checkbox.** Klikken op de rij togglet de taak; een voltooide rij is groen. Het klikbare deel is een echte `<button>` met `aria-pressed`,
   zodat toetsenbord en schermlezer ook werken.
@@ -84,17 +86,23 @@ router-outlet
 - Rollings: geen gedeelde countdown bovenaan, wel een countdown per voltooide taak (`nextTaskReset`).
 - Countdown-formatter overnemen van `CountdownFormatter.cs`, met tests.
 - In het ontwerp resetten weeklies op maandag en ontbreken rollings. De regels in dit bestand gelden, niet die in het ontwerp.
-- Kleuren uit het ontwerp als CSS-variabelen in `styles.css`.
 
-### Volgorde
-1. CSS-variabelen, `page-header` en `card`.
-2. `task-panel` met `task-row`: Dailies tonen en togglen.
-3. `task-form`: toevoegen.
-4. Bewerken en verwijderen.
-5. `progress-bar` en `countdown`.
-6. Weeklies, monthlies en rollings.
+### Klaar
+- CSS-variabelen met uitleg waar het ontwerp ze gebruikt, `page-header` en `card`.
+- `task-panel` met `task-row`: taken tonen, togglen en sorteren.
+- `tasks-page` met de route `/dailies`. Lege en onbekende URL's gaan voorlopig ook naar `/dailies`.
+
+### Volgorde (wat nog moet gebeuren)
+1. Titel en kolomtitels in `task-panel`, zodat bij elke lijst duidelijk is welke het is.
+2. Routes voor weeklies, monthlies, rollings en de overview, met het responsive grid in `tasks-page`. De lege URL gaat dan naar de overview.
+3. Sidebar met links naar de pagina's (nu nog leeg).
+4. `task-form`: toevoegen.
+5. Bewerken en verwijderen.
+6. `progress-bar` en `countdown`, ook de countdown per taak bij rollings.
 
 ## Later te doen (niet nodig voor de MVP)
+- **Not-found-pagina:** een onbekende URL gaat nu automatisch naar `/dailies` (route `**`). Toon in de plaats een verzorgde pagina die zegt dat
+  de pagina niet bestaat, met een knop terug naar de homepage. De sidebar blijft zichtbaar, zodat je ook daar een andere pagina kunt kiezen.
 - **Foutafhandeling in `AppStateService`:** fouten van `load()` en `save()` worden nog niet opgevangen.
   - Faalt `load()`, dan blijft `isLoaded` voor altijd `false` en toont de UI niets.
   - Faalt `save()`, dan toont de UI de wijziging wel, maar is ze na een refresh weg.
