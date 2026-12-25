@@ -8,9 +8,9 @@ description: Use when the user asks for a git commit message, asks to commit cha
 ## Workflow
 
 1. Read `git status` and the full diff. Base the message on the actual changes, not only on the conversation.
-2. If the changes cover more than one topic, propose one commit per topic and name the files in each.
+2. If the changes cover more than one topic, propose one commit per topic and name the files in each. Changes to CLAUDE.md always get their own commit.
 3. If the previous commit is a WIP commit for the same work, propose combining it with this one. Say whether it was already pushed.
-4. Show the full message and wait for the user's approval.
+4. Show the full message and wait for the user's approval. This also applies when the user asks to commit in plain words ("commit this"): that request is not the approval.
 5. After approval, commit on the current branch. Push only when the user asks for it.
 
 ## Format
