@@ -5,22 +5,24 @@
 
 /* '*' selects all elements. ::before and ::after are pseudo-elements (extra content added by css),
    which '*' does not include. */
-*, *::before, *::after{
-    /* By default the browser adds padding and border on top of the width: an element with
+*,
+*::before,
+*::after {
+  /* By default the browser adds padding and border on top of the width: an element with
        width: 100% and padding: 1rem is then wider than its parent and overflows.
        With border-box, padding and border are included in the width you set. */
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
-body{
-    /* Removes the default margin of the browser, which leaves an empty edge around the page. */
-    margin: 0;
-    background: var(--bg);
-    /* color and font-family are inherited: all elements inside the body get them too,
+body {
+  /* Removes the default margin of the browser, which leaves an empty edge around the page. */
+  margin: 0;
+  background: var(--bg);
+  /* color and font-family are inherited: all elements inside the body get them too,
        unless they set their own. */
-    color: var(--text);
-    /* The browser uses the first font that is available. */
-    font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  /* The browser uses the first font that is available. */
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 /* :root = the <html> element, the outermost element of the page.
@@ -29,39 +31,63 @@ body{
    oklch(lightness chroma hue / opacity) is a color: 0 = black and 1 = white, then how
    colorful it is, then the color itself as an angle (0-360). */
 :root {
-  /* Base */
+  /* The comment above each variable says where the design uses it. */
+
+  /* === Base === */
+  /* Background of the page. */
   --bg: oklch(0.16 0.012 55);
+  /* Darkest background: sidebar, column titles (Task | Notes), countdown, empty part of the progress bar, input fields. */
   --bg-deep: oklch(0.12 0.01 55);
+  /* Background of things that lie on the page: card, task row, normal button, active or hovered sidebar item. */
   --surface: oklch(0.21 0.016 60);
-  --surface-2: oklch(0.25 0.018 62);
+  /* Background of a normal button on hover. */
   --surface-hover: oklch(0.28 0.02 62);
+  /* The default border: card, task row, line between the columns, sidebar, page header, input fields, buttons. */
   --border: oklch(0.32 0.022 65);
+  /* Clearer border: task row and button on hover, dashed border of "+ Add task". */
   --border-strong: oklch(0.42 0.04 70);
 
-  /* Parchment accents (warm off-white for highlight cards) */
+  /* === Parchment accents: warm off-white for highlight cards === */
+  /* Not used in the design: spare. */
   --parchment: oklch(0.88 0.035 78);
+  /* Not used in the design: spare. */
   --parchment-dim: oklch(0.78 0.04 75);
 
-  /* Text */
+  /* === Text === */
+  /* Normal text: title of a task, "3/6" next to the progress bar. */
   --text: oklch(0.92 0.02 75);
+  /* Less important text: notes of a task, subtitle, countdown, sidebar items, "+ Add task". */
   --text-dim: oklch(0.72 0.025 70);
+  /* Least important text: column titles, pencil icon, the dash when a task has no notes, small labels in the sidebar. */
   --text-mute: oklch(0.55 0.02 65);
 
-  /* Accents */
+  /* === Accents === */
+  /* Titles, active sidebar item, percentage, dot of the countdown. Text or icon on hover: pencil, "+ Add task". */
   --gold: oklch(0.78 0.12 78);
+  /* Darker gold: border of an input field with focus, border of "+ Add task" on hover, start of the progress bar at 100%. */
   --gold-deep: oklch(0.62 0.13 75);
+  /* Almost transparent gold: ring around an input field with focus, background of "+ Add task" on hover. */
   --gold-glow: oklch(0.78 0.12 78 / 0.15);
+  /* Green: end of the progress bar. */
   --moss: oklch(0.55 0.11 145);
+  /* Dark green: border of a completed task row, start of the progress bar, separator between columns in completed task row. */
   --moss-deep: oklch(0.42 0.09 145);
+  /* Transparent green: background of a completed task row. */
   --moss-bg: oklch(0.32 0.07 145 / 0.35);
+  /* Red-brown. Not used in the design, but suitable for deleting and error messages. */
   --rust: oklch(0.58 0.14 40);
 
-  /* Radii: rounded corners, for border-radius */
+  /* === Radii: rounded corners, for border-radius === */
+  /* Small things: input fields, sidebar items. */
   --r-sm: 4px;
+  /* Task row, column titles, buttons, "+ Add task". */
   --r-md: 6px;
+  /* Card. */
   --r-lg: 12px;
 
-  /* Shadows, for box-shadow: x-offset, y-offset, blur, spread, color. inset = inside the box. */
+  /* === Shadows, for box-shadow: x-offset, y-offset, blur, spread, color. inset = inside the box. === */
+  /* Card. */
   --shadow-card: 0 1px 0 oklch(0.4 0.03 70 / 0.12) inset, 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  /* Not used in the design, but suitable for something that floats above the page, e.g. a popup. */
   --shadow-deep: 0 12px 40px -12px rgb(0 0 0 / 0.6);
 }
