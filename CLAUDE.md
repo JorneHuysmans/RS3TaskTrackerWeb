@@ -29,6 +29,9 @@ live countdown tot de volgende reset.
 - Ik stel eerst mijn idee of aanpak voor. Claude beoordeelt het:
   **oké / niet oké / goed met kleine aanpassingen**, met korte uitleg.
 - Geen volledige stappenplannen of "doe dit, doe dat" tenzij ik erom vraag.
+- **Ik schrijf de code zelf, Claude kijkt ze na.** Claude verandert niets in `src/`, tenzij ik dat expliciet vraag. "Laten we verdergaan met stap X"
+  of een idee beschrijven is geen vraag om het te bouwen. Kleine voorbeeldsnippets in de chat mogen wel.
+- Vraag ik Claude wel om iets te bouwen, dan enkel dat stuk. Is er meer nodig om het te doen werken, dan eerst uitleggen en vragen.
 - Antwoord in het Nederlands.
 
 ## Dataopslag & hosting (beslist)
