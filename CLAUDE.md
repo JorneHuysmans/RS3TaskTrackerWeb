@@ -103,6 +103,9 @@ router-outlet
 ## Later te doen (niet nodig voor de MVP)
 - **Not-found-pagina:** een onbekende URL gaat nu automatisch naar `/dailies` (route `**`). Toon in de plaats een verzorgde pagina die zegt dat
   de pagina niet bestaat, met een knop terug naar de homepage. De sidebar blijft zichtbaar, zodat je ook daar een andere pagina kunt kiezen.
+- **Dubbele titel op een pagina met één lijst:** op `/dailies` staat "Dailies" in de `page-header` én in het paneel. Voorlopig blijft dat zo,
+  want in de overview is de titel per paneel nodig. Later beslissen: zo laten, de titel in het paneel weglaten bij één lijst,
+  of daar een algemene titel zoals "Tasks" tonen.
 - **Foutafhandeling in `AppStateService`:** fouten van `load()` en `save()` worden nog niet opgevangen.
   - Faalt `load()`, dan blijft `isLoaded` voor altijd `false` en toont de UI niets.
   - Faalt `save()`, dan toont de UI de wijziging wel, maar is ze na een refresh weg.
