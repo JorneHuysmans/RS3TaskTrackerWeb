@@ -87,7 +87,7 @@ body {
   /* Small things: input fields, sidebar items. */
   --r-sm: 4px;
   /* Task row, column titles, buttons, "+ Add task". */
-  --r-md: 6px;
+  --r-md: 8px;
   /* Card. */
   --r-lg: 12px;
 

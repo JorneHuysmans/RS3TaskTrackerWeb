@@ -3,9 +3,11 @@ import { TaskCategory } from '../../../models/task-category.model';
 import { AppStateService } from '../../../core/state/app-state.service';
 import { TaskRowComponent } from '../task-row/task-row.component';
 import { CardComponent } from '../../../shared/card/card.component';
+import { TitleCasePipe } from '@angular/common';
+import { CountdownComponent } from '../../../shared/countdown/countdown.component';
 
 @Component({
-  imports: [TaskRowComponent, CardComponent],
+  imports: [TaskRowComponent, CardComponent, TitleCasePipe, CountdownComponent],
   selector: 'app-task-panel',
   styleUrl: './task-panel.component.css',
   templateUrl: './task-panel.component.html',

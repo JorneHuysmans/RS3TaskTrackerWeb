@@ -1,9 +1,53 @@
+:host {
+  --task-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  --task-gap: 1.5rem;
+  --task-padding: 0.75rem 1.25rem;
+}
+
 .tasks {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 app-card {
-    max-width: 48rem;
+  max-width: 48rem;
+}
+
+.columnTitleBar {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--task-padding);
+  display: grid;
+  grid-template-columns: var(--task-columns);
+  gap: var(--task-gap);
+  color: var(--text-mute);
+  margin-bottom: 12px;
+}
+
+.columnTitleBar span {
+    text-transform: uppercase;
+}
+
+.noteColumnTitle {
+    border-left: 1px solid var(--border);
+    padding-left: var(--task-gap);
+}
+
+.emptyList {
+    opacity: 50%;
+}
+
+.taskListHeading{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    align-items: baseline;
+}
+
+.taskListHeading h2 {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    margin: 0;
 }

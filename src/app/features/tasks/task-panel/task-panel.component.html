@@ -1,4 +1,12 @@
 <app-card>
+  <div class="taskListHeading">
+    <h2>{{ category() | titlecase}}</h2>
+    <app-countdown />
+  </div>
+  <div class="columnTitleBar" [class.emptyList]="taskList().length === 0">
+    <span>Task</span>
+    <span class="noteColumnTitle">Notes</span>
+  </div>
   <div class="tasks">
     @for (task of taskList(); track task.id) {
       <app-task-row [taskItem]="task" (toggle)="onToggle($event)" />
