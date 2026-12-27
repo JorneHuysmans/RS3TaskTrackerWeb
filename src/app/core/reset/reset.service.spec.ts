@@ -82,4 +82,18 @@ describe('ResetService', () => {
     // A signal only notices a change when it receives a new object.
     expect(result.state).not.toBe(state);
   });
+
+  it('returns the next shared reset of the given category', () => {
+    // Monday 21/12/2026: the next day, Wednesday and month all start on a different date,
+    // so the test fails when a category uses the wrong schedule.
+    const now = new Date('2026-12-21T10:00:00Z');
+
+    expect(service.nextSharedReset('dailies', now)).toEqual(new Date('2026-12-22T00:00:00Z'));
+    expect(service.nextSharedReset('weeklies', now)).toEqual(new Date('2026-12-23T00:00:00Z'));
+    expect(service.nextSharedReset('monthlies', now)).toEqual(new Date('2027-01-01T00:00:00Z'));
+  });
+
+  it('returns null for the rollings, because every task has its own reset', () => {
+    expect(service.nextSharedReset('rollings', new Date('2026-12-21T10:00:00Z'))).toBeNull();
+  });
 });

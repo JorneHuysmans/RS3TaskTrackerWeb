@@ -11,9 +11,11 @@ export class AppStateService {
   private readonly _resetService = inject(ResetService);
   private readonly _appState = signal<AppState>(createDefaultAppState());
   private readonly _isLoaded = signal(false);
+  private readonly _now = signal(new Date());
 
   readonly appState = this._appState.asReadonly();
   readonly isLoaded = this._isLoaded.asReadonly();
+  readonly now = this._now.asReadonly();
 
   constructor() {
     this.loadState();
@@ -24,7 +26,10 @@ export class AppStateService {
     this.applyResets();
     this._isLoaded.set(true);
 
-    setInterval(() => this.applyResets(), 1000);
+    setInterval(() => {
+      this.applyResets();
+      this._now.set(new Date());
+    }, 1000);
   }
   addTask(taskTitle: string, taskNotes: string, category: TaskCategory): void {
     const task: TaskItem = {

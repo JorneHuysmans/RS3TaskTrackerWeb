@@ -1,7 +1,9 @@
 <app-card>
   <div class="taskListHeading">
-    <h2>{{ category() | titlecase}}</h2>
-    <app-countdown />
+    <h2>{{ category() | titlecase }}</h2>
+    @if (countdown(); as countdown) {
+      <app-countdown [countdown]="countdown" />
+    }
   </div>
   <div class="columnTitleBar" [class.emptyList]="taskList().length === 0">
     <span>Task</span>

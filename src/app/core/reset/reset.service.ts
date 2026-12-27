@@ -6,6 +6,7 @@ import { RollingResetSchedule } from './rolling-reset-schedule';
 import { ResetSchedule } from './reset-schedule';
 import { AppState } from '../../models/app-state.model';
 import { TaskItem } from '../../models/task-item.model';
+import { TaskCategory } from '../../models/task-category.model';
 
 @Injectable({ providedIn: 'root' })
 export class ResetService {
@@ -13,6 +14,14 @@ export class ResetService {
   private readonly weeklyResetSchedule = inject(WeeklyResetSchedule);
   private readonly monthlyResetSchedule = inject(MonthlyResetSchedule);
   private readonly rollingResetSchedule = inject(RollingResetSchedule);
+
+  // Equivalent of Dictionary in C#
+  private readonly schedules: Record<TaskCategory, ResetSchedule> = {
+    dailies: this.dailyResetSchedule,
+    weeklies: this.weeklyResetSchedule,
+    monthlies: this.monthlyResetSchedule,
+    rollings: this.rollingResetSchedule 
+  }
 
   applyResets(state: AppState, now: Date): { state: AppState; anyReset: boolean } {
     const lastCheck = new Date(state.lastResetCheck);
@@ -33,7 +42,9 @@ export class ResetService {
       anyReset,
     };
   }
-
+  nextSharedReset(category: TaskCategory, now: Date): Date | null {
+    return this.schedules[category].nextSharedReset(now);
+  }
   private resetTasks(tasks: TaskItem[], resetSchedule: ResetSchedule, lastCheck: Date, now: Date): TaskItem[] {
     // Create a variable which holds a function to be reused in this scope.
     // The function checks whether a task needs to be reset or not.
@@ -46,4 +57,5 @@ export class ResetService {
 
     return tasks.map((task) => (needsReset(task) ? { ...task, isCompleted: false } : task));
   }
+
 }

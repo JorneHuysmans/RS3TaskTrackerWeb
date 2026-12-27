@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './countdown.component.css',
   templateUrl: './countdown.component.html',
 })
-export class CountdownComponent {}
+export class CountdownComponent {
+  readonly countdown = input.required<string>();
+}
