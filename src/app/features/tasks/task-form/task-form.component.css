@@ -1,0 +1,64 @@
+.formFieldMetaText {
+  color: var(--text-mute);
+  font-size: 0.8rem;
+}
+
+.inputRow {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button {
+  font-family: inherit;
+  font-weight: 600;
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  align-self: flex-end;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--gold-deep);
+  color: var(--bg-deep);
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  filter: brightness(1.18);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  max-height: 12rem;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 0.5rem;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 1px var(--gold-glow);
+}
+
+label {
+  color: var(--text-dim);
+}

@@ -12,7 +12,19 @@
   <div class="tasks">
     @for (task of taskList(); track task.id) {
       <app-task-row [taskItem]="task" (toggle)="onToggle($event)" />
+    } @empty {
+      <!-- No tasks yet. Add a task with the button below. -->
     }
   </div>
+  @if (isAddingNewTask()) {
+    <div class="taskFormContainer">
+      <div class="newTaskFormHeader">
+        <h3>Add new task</h3>
+        <button type="button" (click)="onCancelAddTask()" class="cancelAddTaskButton" aria-label="Close">×</button>
+      </div>
+      <app-task-form (save)="onAddTask($event)" />
+    </div>
+  } @else {
+    <button type="button" class="addTaskButton" (click)="onOpenAddTaskForm()">+ Add task</button>
+  }
 </app-card>
-<!-- Possibly @empty {} block to show some text when no tasks are in the list. e.g. No daily tasks yet. Add one with the button below. -->

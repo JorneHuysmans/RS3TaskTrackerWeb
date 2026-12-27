@@ -1,15 +1,18 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { TitleCasePipe } from '@angular/common';
+
 import { TaskCategory } from '../../../models/task-category.model';
 import { AppStateService } from '../../../core/state/app-state.service';
 import { TaskRowComponent } from '../task-row/task-row.component';
 import { CardComponent } from '../../../shared/card/card.component';
-import { TitleCasePipe } from '@angular/common';
 import { CountdownComponent } from '../../../shared/countdown/countdown.component';
 import { ResetService } from '../../../core/reset/reset.service';
 import { formatCountdown } from '../../../shared/countdown/format-countdown';
+import { TaskFormValue } from '../../../models/task-item.model';
+import { TaskFormComponent } from '../task-form/task-form.component';
 
 @Component({
-  imports: [TaskRowComponent, CardComponent, TitleCasePipe, CountdownComponent],
+  imports: [TaskRowComponent, CardComponent, TitleCasePipe, CountdownComponent, TaskFormComponent],
   selector: 'app-task-panel',
   styleUrl: './task-panel.component.css',
   templateUrl: './task-panel.component.html',
@@ -17,6 +20,7 @@ import { formatCountdown } from '../../../shared/countdown/format-countdown';
 export class TaskPanelComponent {
   private readonly _appstateService = inject(AppStateService);
   private readonly _resetService = inject(ResetService);
+  isAddingNewTask = signal(false) ;
   readonly category = input.required<TaskCategory>();
   readonly taskList = computed(() => {
     const list = [...this._appstateService.appState()[this.category()]];
@@ -37,14 +41,27 @@ export class TaskPanelComponent {
   });
   readonly countdown = computed(() => {
     const nextReset = this._resetService.nextSharedReset(this.category(), this._appstateService.now());
-    if(nextReset === null){
+    if (nextReset === null) {
       return null;
     }
     const timeTillReset = nextReset.getTime() - this._appstateService.now().getTime();
     return formatCountdown(timeTillReset);
   });
-
+  
   onToggle(id: string) {
     this._appstateService.toggleTask(id);
+  }
+  
+  onOpenAddTaskForm() {
+    this.isAddingNewTask.set(true);
+  }
+
+  onCancelAddTask(){
+    this.isAddingNewTask.set(false);
+  }
+
+  onAddTask(taskFormValue: TaskFormValue) {
+    this._appstateService.addTask(taskFormValue.title.trim(), taskFormValue.notes.trim(), this.category());
+    this.isAddingNewTask.set(false);
   }
 }
