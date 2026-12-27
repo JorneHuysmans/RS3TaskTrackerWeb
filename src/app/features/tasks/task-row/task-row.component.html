@@ -1,9 +1,9 @@
 <div class="task-row" [class.is-completed]="taskItem().isCompleted">
-  <button type="button" class="task-toggle-button" (click)="onClick()" [attr.aria-pressed]="taskItem().isCompleted">
+  <button type="button" class="task-toggle-button" (click)="onTaskClick()" [attr.aria-pressed]="taskItem().isCompleted">
     <span class="task-title">{{ taskItem().title }}</span>
     <span class="task-notes">{{ taskItem().notes }}</span>
   </button>
-  <button type="button" class="edit-button" aria-label="Edit task">
+  <button type="button" class="edit-button" aria-label="Edit task" (click)="onEditClick()">
     <!-- Pencil. An svg with currentColor gets the text color of the button, an emoji always keeps its own colors. -->
     <span class="edit-icon">
       <svg

@@ -1,11 +1,44 @@
-<form (submit)="onSubmit($event)">
-  <label class="form-field">
-    <span>Title <span class="required-hint">(required)</span></span>
-    <input type="text" [formField]="taskForm.title" />
-  </label>
-  <label class="form-field">
-    Notes
-    <textarea [formField]="taskForm.notes" rows="3"></textarea>
-  </label>
-  <button type="submit" class="submit-button" [disabled]="taskForm().invalid()">Add task</button>
+<!-- Enter in the title: the browser submits the form by itself, because there is a submit button. That calls onSubmit.
+     Escape: keydown.escape listens to that key in the whole form. -->
+<form (submit)="onSubmit($event)" (keydown.escape)="cancelForm.emit()">
+  @if (!isEditing()) {
+    <label class="form-field">
+      <span>Title <span class="required-hint">(required)</span></span>
+      <input #titleInput type="text" [formField]="taskForm.title" />
+    </label>
+    <label class="form-field">
+      Notes
+      <textarea [formField]="taskForm.notes" rows="3"></textarea>
+    </label>
+  } @else {
+    <!-- No visible labels: the column titles are above the list. aria-label tells a screen reader what the fields are. -->
+    <div class="edit-fields">
+      <input #titleInput type="text" aria-label="Title" [formField]="taskForm.title" />
+      <textarea aria-label="Notes" [formField]="taskForm.notes" rows="3"></textarea>
+    </div>
+  }
+  <div class="form-buttons">
+    @if (isEditing()) {
+      <button type="button" class="delete-button" aria-label="Delete task" (click)="deleteTask.emit()">
+        <!-- Trash can -->
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v5 M14 11v5" />
+        </svg>
+      </button>
+      <button type="button" class="cancel-button" (click)="cancelForm.emit()">Cancel</button>
+    }
+    <button type="submit" class="submit-button" [disabled]="taskForm().invalid()">
+      {{ isEditing() ? 'Save' : 'Add task' }}
+    </button>
+  </div>
 </form>

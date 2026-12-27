@@ -20,7 +20,9 @@ import { TaskFormComponent } from '../task-form/task-form.component';
 export class TaskPanelComponent {
   private readonly _appstateService = inject(AppStateService);
   private readonly _resetService = inject(ResetService);
-  isAddingNewTask = signal(false) ;
+  isAddingNewTask = signal(false);
+  // The id of the task that is being edited, null = none. It holds one id, so only one row can be open.
+  editingTaskId = signal<string | null>(null);
   readonly category = input.required<TaskCategory>();
   readonly taskList = computed(() => {
     const list = [...this._appstateService.appState()[this.category()]];
@@ -47,16 +49,34 @@ export class TaskPanelComponent {
     const timeTillReset = nextReset.getTime() - this._appstateService.now().getTime();
     return formatCountdown(timeTillReset);
   });
-  
+
   onToggle(id: string) {
     this._appstateService.toggleTask(id);
   }
-  
+
+  onEdit(id: string) {
+    this.editingTaskId.set(id);
+  }
+
+  onSaveEdit(id: string, taskFormValue: TaskFormValue) {
+    this._appstateService.editTask(id, taskFormValue.title.trim(), taskFormValue.notes.trim());
+    this.editingTaskId.set(null);
+  }
+
+  onCancelEdit() {
+    this.editingTaskId.set(null);
+  }
+
+  onDeleteTask(id: string) {
+    this._appstateService.deleteTask(id);
+    this.editingTaskId.set(null);
+  }
+
   onOpenAddTaskForm() {
     this.isAddingNewTask.set(true);
   }
 
-  onCancelAddTask(){
+  onCancelAddTask() {
     this.isAddingNewTask.set(false);
   }
 

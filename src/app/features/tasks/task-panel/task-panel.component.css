@@ -70,11 +70,19 @@ app-card {
   margin-bottom: 12px;
 }
 
+/* The box around the form: a div when adding a task, <app-task-form> itself when editing one. */
 .task-form-container {
+  /* A component is inline by default, then padding and border don't form a box. */
+  display: block;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-md);
   padding: var(--task-padding);
+}
+
+.task-form-container.is-completed {
+  background: var(--moss-bg);
+  border-color: var(--moss-deep);
 }
 
 .task-form-header {

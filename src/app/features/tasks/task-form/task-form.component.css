@@ -19,11 +19,22 @@ label {
   font-size: 0.8rem;
 }
 
+/* The fields next to each other while editing. --task-columns comes from task-panel,
+   so the fields use the same columns as the rows. */
+.edit-fields {
+  display: grid;
+  grid-template-columns: var(--task-columns);
+  gap: var(--task-gap);
+  /* Makes the title as high as the notes, also when the user resizes them. An input centers its own text. */
+  align-items: stretch;
+}
+
 input,
 textarea {
+  width: 100%;
   font: inherit;
   color: var(--text);
-  background: var(--bg-deep);
+  background: var(--input-bg);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   padding: 0.5rem;
@@ -37,21 +48,61 @@ textarea:focus {
 }
 
 textarea {
-  width: 100%;
   resize: vertical;
+  /* At least one line of text: 1lh = the height of one line, 1rem = padding above and below, 2px = both borders. */
+  min-height: calc(1lh + 1rem + 2px);
   max-height: 12rem;
 }
 
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* What the three buttons have in common. */
+.delete-button,
+.cancel-button,
 .submit-button {
   font-family: inherit;
   font-weight: 600;
-  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
-  align-self: flex-end;
   padding: 5px 10px;
   border-radius: var(--r-sm);
-  border: 1px solid var(--gold-deep);
-  color: var(--bg-deep);
+  border: 1px solid var(--border);
   cursor: pointer;
+}
+
+.delete-button {
+  /* Centers the icon in the height of the button. */
+  display: grid;
+  place-items: center;
+  /* Takes all the free space on its right side, so this button stays left and the others go right. */
+  margin-right: auto;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.delete-button:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--text);
+}
+
+.cancel-button {
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.cancel-button:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.submit-button {
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  border-color: var(--gold-deep);
+  color: var(--bg-deep);
 }
 
 .submit-button:hover:enabled {
@@ -61,4 +112,33 @@ textarea {
 .submit-button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+/* Editing a completed task: everything stays green. :host(.is-completed) = <app-task-form> when
+   task-panel gives it the class is-completed. The background of the form itself is in task-panel. */
+:host(.is-completed) input,
+:host(.is-completed) textarea {
+  color: var(--moss-text);
+  border-color: var(--moss-deep);
+}
+
+:host(.is-completed) textarea {
+  scrollbar-color: var(--moss-deep) transparent;
+}
+
+:host(.is-completed) input:focus,
+:host(.is-completed) textarea:focus {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 1px var(--moss-bg);
+}
+
+:host(.is-completed) .cancel-button,
+:host(.is-completed) .delete-button:not(:hover) {
+  color: var(--moss-text);
+  border-color: var(--moss-deep);
+}
+
+:host(.is-completed) .cancel-button:hover {
+  background: var(--moss-bg-hover);
+  border-color: var(--moss);
 }

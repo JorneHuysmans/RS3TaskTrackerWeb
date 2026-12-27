@@ -13,7 +13,20 @@
   </div>
   <div class="task-list">
     @for (task of taskList(); track task.id) {
-      <app-task-row [taskItem]="task" (toggle)="onToggle($event)" />
+      @if (editingTaskId() === task.id) {
+        <app-task-form
+          class="task-form-container"
+          [class.is-completed]="task.isCompleted"
+          [isEditing]="true"
+          [initialTitle]="task.title"
+          [initialNotes]="task.notes"
+          (save)="onSaveEdit(task.id, $event)"
+          (cancelForm)="onCancelEdit()"
+          (deleteTask)="onDeleteTask(task.id)"
+        />
+      } @else {
+        <app-task-row [taskItem]="task" (toggle)="onToggle($event)" (edit)="onEdit($event)" />
+      }
     } @empty {
       <!-- No tasks yet. Add a task with the button below. -->
     }
@@ -24,7 +37,7 @@
         <h3>Add new task</h3>
         <button type="button" (click)="onCancelAddTask()" class="close-form-button" aria-label="Close">×</button>
       </div>
-      <app-task-form (save)="onAddTask($event)" />
+      <app-task-form (save)="onAddTask($event)" (cancelForm)="onCancelAddTask()" />
     </div>
   } @else {
     <button type="button" class="add-task-button" (click)="onOpenAddTaskForm()">+ Add task</button>

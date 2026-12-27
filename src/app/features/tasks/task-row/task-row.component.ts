@@ -10,8 +10,12 @@ import { TaskItem } from '../../../models/task-item.model';
 export class TaskRowComponent {
   readonly taskItem = input.required<TaskItem>();
   readonly toggle = output<string>();
+  readonly edit = output<string>();
 
-  onClick(){
+  onTaskClick(){
     this.toggle.emit(this.taskItem().id);
+  }
+  onEditClick(){
+    this.edit.emit(this.taskItem().id);
   }
 }

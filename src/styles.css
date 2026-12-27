@@ -48,6 +48,8 @@ body {
   --surface: oklch(0.21 0.016 60);
   /* Slightly darker than --surface: end of the gradient (bottom) of the card. */
   --surface-deep: oklch(0.19 0.014 58);
+  /* Transparent dark brown: input fields. Always a bit darker than what is behind it, brown or green. */
+  --input-bg: oklch(0.12 0.01 55 / 0.45);
   /* Background of a normal button on hover. */
   --surface-hover: oklch(0.28 0.02 62);
   /* The default border: card, task row, line between the columns, sidebar, page header, input fields, buttons. */
