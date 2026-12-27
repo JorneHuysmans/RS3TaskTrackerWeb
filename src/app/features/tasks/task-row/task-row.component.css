@@ -1,37 +1,55 @@
+/* The box around both buttons. It has the colors, so the edit button also turns green. */
+.task-row {
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+
+.task-row:hover {
+  border-color: var(--border-strong);
+}
+
+.task-row.is-completed {
+  background: var(--moss-bg);
+  border-color: var(--moss-deep);
+  color: var(--moss-text);
+}
+
+/* :has() selects the row when the mouse is on the toggle button inside it. This way the whole row
+   changes color, also behind the pencil. On the pencil itself only the icon changes. */
+.task-row:has(.task-toggle-button:hover) {
+  background: var(--surface-hover);
+}
+
+.task-row.is-completed:has(.task-toggle-button:hover) {
+  background: var(--moss-bg-hover);
+}
+
 .task-toggle-button {
   /* A button doesn't inherit these by itself, so take them from the parent. */
   font: inherit;
   color: inherit;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  /* Transparent, so the color of .task-row is visible behind it. */
+  background: transparent;
+  border: none;
+  /* Only the left corners: the edit button is on the right. */
+  border-radius: var(--r-md) 0 0 var(--r-md);
   padding: var(--task-padding);
   /* Show the hand, so it is clear that you can click. */
   cursor: pointer;
 
   display: grid;
   grid-template-columns: var(--task-columns);
-  width: 100%;
+  /* Takes all the space that the edit button leaves. */
+  flex: 1;
+  /* Lets the button become narrower than its text, so a long word can't push the edit button away. */
+  min-width: 0;
   text-align: left;
   gap: var(--task-gap);
 
   /* A browser normally does not break up a word into multiple lines, with break-word on overflow-wrap it does. */
   overflow-wrap: break-word;
-}
-
-.task-toggle-button:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-strong);
-}
-
-.task-toggle-button.is-completed {
-  background: var(--moss-bg);
-  border-color: var(--moss-deep);
-  color: var(--moss-text);
-}
-
-.task-toggle-button.is-completed:hover {
-  background: var(--moss-bg-hover);
 }
 
 .task-title {
@@ -52,7 +70,23 @@
   border-left-color: var(--border-strong);
 }
 
-.task-toggle-button.is-completed .task-notes {
+.task-row.is-completed .task-notes {
   color: var(--moss-text-dim);
   border-left-color: var(--moss-deep);
+}
+
+.edit-button {
+  display: grid;
+  place-items: center;
+  width: var(--edit-button-width);
+  padding: 0;
+  color: var(--text-mute);
+  background: transparent;
+  border: none;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  cursor: pointer;
+}
+
+.edit-button:hover {
+  color: var(--gold);
 }

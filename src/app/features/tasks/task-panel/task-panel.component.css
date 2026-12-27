@@ -1,7 +1,9 @@
 :host {
   --task-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   --task-gap: 1.5rem;
-  --task-padding: 0.75rem 1.25rem;
+  --task-padding-x: 1.25rem;
+  --task-padding: 0.75rem var(--task-padding-x);
+  --edit-button-width: 2.5rem;
 }
 
 app-card {
@@ -26,6 +28,8 @@ app-card {
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   padding: var(--task-padding);
+  /* Keeps the width of the edit button free, so the columns line up with the rows below. */
+  padding-right: calc(var(--task-padding-x) + var(--edit-button-width));
   display: grid;
   grid-template-columns: var(--task-columns);
   gap: var(--task-gap);
