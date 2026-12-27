@@ -33,6 +33,12 @@ body {
 :root {
   /* The comment above each variable says where the design uses it. */
 
+  /* Tells the browser that this is a dark app, so it uses dark versions of its own parts,
+   e.g. scrollbars and form fields. */
+  color-scheme: dark;
+  /* First color = the part you drag, second color = the track behind it. */
+  scrollbar-color: var(--border-strong) transparent;
+  
   /* === Base === */
   /* Background of the page. */
   --bg: oklch(0.16 0.012 55);
