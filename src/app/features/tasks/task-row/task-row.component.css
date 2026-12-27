@@ -1,60 +1,58 @@
+.task-toggle-button {
+  /* A button doesn't inherit these by itself, so take them from the parent. */
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--task-padding);
+  /* Show the hand, so it is clear that you can click. */
+  cursor: pointer;
 
-button {
-    /* A button doesn't inherit these by itself, so take them from the parent. */
-    font: inherit;
-    color: inherit;
-    background: var(--surface); 
-    border: 1px solid var(--border); 
-    border-radius: var(--r-md);
-    padding: var(--task-padding);
-    /* Show the hand, so it is clear that you can click. */
-    cursor: pointer;
+  display: grid;
+  grid-template-columns: var(--task-columns);
+  width: 100%;
+  text-align: left;
+  gap: var(--task-gap);
 
-    display: grid;
-    grid-template-columns: var(--task-columns);
-    width: 100%;
-    text-align: left;
-    gap: var(--task-gap);
-
-    /* A browser normally does not break up a word into multiple lines, with break-word on overflow-wrap it does. */
-    overflow-wrap: break-word;
+  /* A browser normally does not break up a word into multiple lines, with break-word on overflow-wrap it does. */
+  overflow-wrap: break-word;
 }
 
-button:hover {
-    background: var(--surface-hover);
-    border-color: var(--border-strong);
+.task-toggle-button:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
 }
 
-button:hover .taskNotes {
-    border-left-color: var(--border-strong);
+.task-toggle-button.is-completed {
+  background: var(--moss-bg);
+  border-color: var(--moss-deep);
+  color: var(--moss-text);
 }
 
-button.completed {
-    background: var(--moss-bg);
-    border-color: var(--moss-deep);
-    color: var(--moss-text);
+.task-toggle-button.is-completed:hover {
+  background: var(--moss-bg-hover);
 }
 
-button.completed:hover{
-    background: var(--moss-bg-hover);
+.task-title {
+  align-self: center;
 }
 
-button.completed .taskNotes {
-    color: var(--moss-text-dim);
-    border-left-color: var(--moss-deep);
+.task-notes {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 0.85rem;
+  padding-left: var(--task-gap);
+  border-left: 1px solid var(--border);
+  /* This makes sure that an entered list in a text area also shows as a list. */
+  white-space: pre-line;
 }
 
-.taskNotes {
-    color: var(--text-dim);
-    font-style: italic;
-    font-size: 0.85rem;
-    padding-left: var(--task-gap);
-    border-left: 1px solid var(--border);
-    /* This makes sure that an entered list in a text area also shows as a list. */
-    white-space: pre-line;
+.task-toggle-button:hover .task-notes {
+  border-left-color: var(--border-strong);
 }
 
-.taskTitle {
-    align-self: center;
+.task-toggle-button.is-completed .task-notes {
+  color: var(--moss-text-dim);
+  border-left-color: var(--moss-deep);
 }
-

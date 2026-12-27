@@ -1,45 +1,22 @@
-.formFieldMetaText {
-  color: var(--text-mute);
-  font-size: 0.8rem;
-}
-
-.inputRow {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
 form {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-button {
-  font-family: inherit;
-  font-weight: 600;
-  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
-  align-self: flex-end;
-  padding: 5px 10px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--gold-deep);
-  color: var(--bg-deep);
-  cursor: pointer;
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-button:hover:enabled {
-  filter: brightness(1.18);
+label {
+  color: var(--text-dim);
 }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-textarea {
-  width: 100%;
-  resize: vertical;
-  max-height: 12rem;
+.required-hint {
+  color: var(--text-mute);
+  font-size: 0.8rem;
 }
 
 input,
@@ -59,6 +36,29 @@ textarea:focus {
   box-shadow: 0 0 0 1px var(--gold-glow);
 }
 
-label {
-  color: var(--text-dim);
+textarea {
+  width: 100%;
+  resize: vertical;
+  max-height: 12rem;
+}
+
+.submit-button {
+  font-family: inherit;
+  font-weight: 600;
+  background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  align-self: flex-end;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--gold-deep);
+  color: var(--bg-deep);
+  cursor: pointer;
+}
+
+.submit-button:hover:enabled {
+  filter: brightness(1.18);
+}
+
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

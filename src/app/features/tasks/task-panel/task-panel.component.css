@@ -4,18 +4,24 @@
   --task-padding: 0.75rem 1.25rem;
 }
 
-.tasks {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
 app-card {
   max-width: 48rem;
 }
 
-.columnTitleBar {
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  align-items: baseline;
+}
+
+.panel-header h2 {
+  color: var(--gold);
+  font-family: var(--title-font);
+  margin: 0;
+}
+
+.column-title-bar {
   background: var(--bg-deep);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -27,33 +33,63 @@ app-card {
   margin-bottom: 12px;
 }
 
-.columnTitleBar span {
+.column-title-bar span {
   text-transform: uppercase;
 }
 
-.noteColumnTitle {
+.column-title-bar.is-empty {
+  opacity: 50%;
+}
+
+.note-column-title {
   border-left: 1px solid var(--border);
   padding-left: var(--task-gap);
 }
 
-.emptyList {
-  opacity: 50%;
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
 }
 
-.taskListHeading {
+.task-form-container {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  padding: var(--task-padding);
+}
+
+.task-form-header {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   margin-bottom: 12px;
-  align-items: baseline;
 }
 
-.taskListHeading h2 {
+.task-form-header h3 {
   color: var(--gold);
   font-family: var(--title-font);
-  margin: 0;
+  margin: 0px;
 }
 
-.addTaskButton {
+.close-form-button {
+  font-size: 1rem;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  color: var(--text-dim);
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--border);
+}
+
+.close-form-button:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--text);
+}
+
+.add-task-button {
   /* A button doesn't inherit these by itself, so take them from the parent. */
   font: inherit;
   color: var(--text-dim);
@@ -67,44 +103,8 @@ app-card {
   width: 100%;
 }
 
-.addTaskButton:hover {
+.add-task-button:hover {
   color: var(--gold);
   border-color: var(--gold-deep);
   background: var(--gold-glow);
-}
-
-.newTaskFormHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
-}
-
-.newTaskFormHeader h3 {
-  color: var(--gold);
-  font-family: var(--title-font);
-  margin: 0px;
-}
-
-.cancelAddTaskButton {
-  font-size: 1rem;
-  padding: 5px 10px;
-  border-radius: var(--r-sm);
-  color: var(--text-dim);
-  cursor: pointer;
-  background: none;
-  border: 1px solid var(--border);
-}
-
-.cancelAddTaskButton:hover {
-  background: var(--rust);
-  border-color: var(--rust);
-  color: var(--text);
-}
-
-.taskFormContainer {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-md);
-  padding: var(--task-padding);
 }

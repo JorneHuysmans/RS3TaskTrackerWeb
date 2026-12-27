@@ -1,11 +1,11 @@
 <form (submit)="onSubmit($event)">
-  <label class="inputRow">
-    <span>Title <span class="formFieldMetaText">(required)</span></span>
+  <label class="form-field">
+    <span>Title <span class="required-hint">(required)</span></span>
     <input type="text" [formField]="taskForm.title" />
   </label>
-  <label class="inputRow">
+  <label class="form-field">
     Notes
     <textarea [formField]="taskForm.notes" rows="3"></textarea>
   </label>
-  <button type="submit" [disabled]="taskForm().invalid()">Add task</button>
+  <button type="submit" class="submit-button" [disabled]="taskForm().invalid()">Add task</button>
 </form>

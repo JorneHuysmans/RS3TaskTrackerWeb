@@ -1,9 +1,10 @@
 <button
   type="button"
+  class="task-toggle-button"
   (click)="onClick()"
-  [class.completed]="taskItem().isCompleted"
+  [class.is-completed]="taskItem().isCompleted"
   [attr.aria-pressed]="taskItem().isCompleted"
 >
-  <span class="taskTitle">{{ taskItem().title }}</span>
-  <span class="taskNotes">{{ taskItem().notes }}</span>
+  <span class="task-title">{{ taskItem().title }}</span>
+  <span class="task-notes">{{ taskItem().notes }}</span>
 </button>
