@@ -28,7 +28,9 @@
         <app-task-row [taskItem]="task" (toggle)="onToggle($event)" (edit)="onEdit($event)" />
       }
     } @empty {
-      <!-- No tasks yet. Add a task with the button below. -->
+      @if(isLoaded() && !isAddingNewTask()){
+        <p class="empty-list-text">Add a task with the button below.</p>
+      }
     }
   </div>
   @if (isAddingNewTask()) {

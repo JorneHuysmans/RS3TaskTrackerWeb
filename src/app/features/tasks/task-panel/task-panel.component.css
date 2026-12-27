@@ -133,3 +133,9 @@ app-card {
   border-color: var(--gold-deep);
   background: var(--gold-glow);
 }
+
+.empty-list-text {
+  margin: 0;
+  padding: var(--task-padding);
+  color: var(--text-mute);
+}

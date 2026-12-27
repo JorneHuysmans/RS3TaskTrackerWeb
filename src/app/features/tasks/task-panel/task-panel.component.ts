@@ -20,6 +20,7 @@ import { TaskFormComponent } from '../task-form/task-form.component';
 export class TaskPanelComponent {
   private readonly _appstateService = inject(AppStateService);
   private readonly _resetService = inject(ResetService);
+  readonly isLoaded = this._appstateService.isLoaded;
   isAddingNewTask = signal(false);
   // The id of the task that is being edited, null = none. It holds one id, so only one row can be open.
   editingTaskId = signal<string | null>(null);
