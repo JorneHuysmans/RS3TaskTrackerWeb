@@ -2,7 +2,8 @@
   --task-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   --task-gap: 1.5rem;
   --task-padding-x: 1.25rem;
-  --task-padding: 0.75rem var(--task-padding-x);
+  --task-padding-y: 0.75rem;
+  --task-padding: var(--task-padding-y) var(--task-padding-x);
   --edit-button-width: 2.5rem;
 }
 
@@ -24,6 +25,8 @@ app-card {
 }
 
 .column-title-bar {
+  /* .edit-column-title is placed relative to this bar. */
+  position: relative;
   background: var(--bg-deep);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -48,6 +51,16 @@ app-card {
 .note-column-title {
   border-left: 1px solid var(--border);
   padding-left: var(--task-gap);
+}
+
+/* Fills the space that padding-right keeps free in the bar, exactly above the edit buttons. */
+.edit-column-title {
+  position: absolute;
+  top: var(--task-padding-y);
+  bottom: var(--task-padding-y);
+  right: 0;
+  width: var(--edit-button-width);
+  border-left: 1px solid var(--border);
 }
 
 .task-list {

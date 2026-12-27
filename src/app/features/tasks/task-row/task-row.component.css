@@ -77,9 +77,9 @@
 
 .edit-button {
   display: grid;
-  place-items: center;
   width: var(--edit-button-width);
-  padding: 0;
+  /* Same space above and below as the toggle button, so both lines are equally high. */
+  padding: var(--task-padding-y) 0;
   color: var(--text-mute);
   background: transparent;
   border: none;
@@ -89,4 +89,20 @@
 
 .edit-button:hover {
   color: var(--gold);
+}
+
+/* The line is on this element and not on the button: a border is around the padding,
+   so on the button it would run from the top to the bottom of the row. */
+.edit-icon {
+  display: grid;
+  place-items: center;
+  border-left: 1px solid var(--border);
+}
+
+.task-row:hover .edit-icon {
+  border-left-color: var(--border-strong);
+}
+
+.task-row.is-completed .edit-icon {
+  border-left-color: var(--moss-deep);
 }

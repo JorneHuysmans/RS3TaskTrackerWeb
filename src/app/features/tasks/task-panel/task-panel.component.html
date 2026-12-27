@@ -8,6 +8,8 @@
   <div class="column-title-bar" [class.is-empty]="taskList().length === 0">
     <span>Task</span>
     <span class="note-column-title">Notes</span>
+    <!-- Empty: the column with the edit buttons has no title, only the line. -->
+    <span class="edit-column-title"></span>
   </div>
   <div class="task-list">
     @for (task of taskList(); track task.id) {
