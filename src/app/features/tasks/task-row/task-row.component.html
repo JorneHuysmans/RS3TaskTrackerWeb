@@ -4,6 +4,6 @@
   [class.completed]="taskItem().isCompleted"
   [attr.aria-pressed]="taskItem().isCompleted"
 >
-  <span>{{ taskItem().title }}</span>
+  <span class="taskTitle">{{ taskItem().title }}</span>
   <span class="taskNotes">{{ taskItem().notes }}</span>
 </button>

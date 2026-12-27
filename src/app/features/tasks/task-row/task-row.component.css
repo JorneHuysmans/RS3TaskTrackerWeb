@@ -50,5 +50,11 @@ button.completed .taskNotes {
     font-size: 0.85rem;
     padding-left: var(--task-gap);
     border-left: 1px solid var(--border);
+    /* This makes sure that an entered list in a text area also shows as a list. */
+    white-space: pre-line;
+}
+
+.taskTitle {
+    align-self: center;
 }
 
