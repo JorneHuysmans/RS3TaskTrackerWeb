@@ -68,7 +68,7 @@ router-outlet
 ### Beslist
 - **Routes bepalen de pagina's.** Elke route in `app.routes.ts` heeft in `data` de titel, subtitel en categorieën. `tasks-page` toont een paneel per categorie.
   Een nieuwe pagina is dus enkel een extra route. De homepage (lege URL) wordt de overview met alle lijsten.
-- **Op brede schermen scrollen enkel de taken** in de kaart; titel, progress-bar en kolomtitels blijven staan. Op een gsm scrollt de hele pagina (`.content`).
+- **Op brede schermen scrollen enkel de taken** in de kaart; titel, progress-bar en kolomtitels blijven staan. Op een gsm scrollt de hele pagina (`.page-content`).
 - **`card` is een los kader**, geen `section`: zo is hij ook bruikbaar zonder titel. `task-panel` bepaalt zelf de titel en de semantiek.
 - **Geen checkbox.** Klikken op de rij togglet de taak; een voltooide rij is groen. Het klikbare deel is een echte `<button>` met `aria-pressed`,
   zodat toetsenbord en schermlezer ook werken.
@@ -80,12 +80,22 @@ router-outlet
   Met `1fr` maakt een lang woord de kolom breder, en daardoor verspringt de scheidingslijn in het ontwerp.
 - **Formulier:** titel verplicht (niet enkel spaties), notities optioneel en over meerdere regels.
   Knop pas actief als het formulier geldig is, plus een annuleerknop. Gemaakt met Signal Forms (stabiel sinds Angular 22).
+- **`task-form` geeft enkel titel en notities door**, geen id en geen volledige `TaskItem`. Zo werkt het voor toevoegen én bewerken.
+  `task-panel` onthoudt of het formulier open staat en welke taak bewerkt wordt. Na het opslaan sluit het formulier.
 - **Bewerken:** inline, met een potloodknop rechts in de rij (minstens 2rem groot). De rij wordt dan vervangen door hetzelfde `task-form` als bij toevoegen,
   ingevuld, met opslaan, annuleren en verwijderen. Eén rij tegelijk; Escape annuleert.
 - **Tijd voor de countdown:** `AppStateService` krijgt een readonly `now`-signal dat bij elke tik wordt bijgewerkt. Zo blijft er één ticker.
 
+### CSS-afspraken
+- **De naam eindigt op wat het is:** `-button`, `-container`, `-header`, `-list`, ... Een toestand begint met `is-`, zoals `is-completed`.
+- **Met streepjes** (`add-task-button`), zoals de css-variabelen.
+- **Alles van één element bij elkaar:** eerst de basis, dan `:hover`, `:focus`, `:disabled` en de toestanden. Verder dezelfde volgorde als in de HTML.
+- **Geen losse `button`** als selector, want een component kan later meerdere knoppen krijgen.
+
 ### Niet vergeten
 - Lege lijst (melding, en 0% in plaats van delen door 0) en de toestand zolang `isLoaded` nog `false` is.
+- Enkel de taken laten scrollen op brede schermen (zie Beslist) is nog niet gemaakt; nu scrollt de hele pagina. Bekijken bij het responsive grid.
+  Daarna op gsm nakijken of het formulier na "+ Add task" volledig in beeld komt, want daar blijft de hele pagina scrollen.
 - Rollings: geen gedeelde countdown bovenaan, wel een countdown per voltooide taak (`nextTaskReset`).
 - Countdown-formatter overnemen van `CountdownFormatter.cs`, met tests.
 - In het ontwerp resetten weeklies op maandag en ontbreken rollings. De regels in dit bestand gelden, niet die in het ontwerp.
@@ -93,17 +103,23 @@ router-outlet
 ### Klaar
 - CSS-variabelen met uitleg waar het ontwerp ze gebruikt, `page-header` en `card`.
 - `task-panel` met `task-row`: taken tonen, togglen en sorteren.
+- Bovenkant van `task-panel`: titel, kolomtitels en live countdown tot de volgende reset.
+- Taken toevoegen met `task-form`: titel verplicht, notities over meerdere regels.
 - `tasks-page` met de route `/dailies`. Lege en onbekende URL's gaan voorlopig ook naar `/dailies`.
 
 ### Volgorde (wat nog moet gebeuren)
-1. Titel en kolomtitels in `task-panel`, zodat bij elke lijst duidelijk is welke het is.
-2. Routes voor weeklies, monthlies, rollings en de overview, met het responsive grid in `tasks-page`. De lege URL gaat dan naar de overview.
-3. Sidebar met links naar de pagina's (nu nog leeg).
-4. `task-form`: toevoegen.
-5. Bewerken en verwijderen.
-6. `progress-bar` en `countdown`, ook de countdown per taak bij rollings.
+1. Bewerken en verwijderen.
+2. `progress-bar`, en de countdown per taak bij rollings.
+3. Routes voor weeklies, monthlies, rollings en de overview, met het responsive grid in `tasks-page`. De lege URL gaat dan naar de overview.
+4. Sidebar met links naar de pagina's (nu nog leeg). Pas nuttig als de routes van stap 3 er zijn.
+5. Afwerking: tekst bij een lege lijst (`@empty` in `task-panel`), pas tonen als `isLoaded` true is.
+   Geparkeerd tot taken verwijderd kunnen worden, want dan is een lege lijst makkelijk te testen.
+   Tekst: "No tasks yet. Add a task with the button below."
 
 ## Later te doen (niet nodig voor de MVP)
+- **Sortering van de lijst wanneer een task 'incomplete' toggled:** In de WPF app worden taken die incomplete worden getoggled toch als laatse positie van de niet completed taken gezet,
+dit is een consistente manier of het de juiste is laten we achterwegen maar in de web app springen ze nu de ene keer helemaal naar voor dan naar het midden, ... all of over the place.
+Dit is minder consistent en oogt minder ja rustgevend ofzo. alleszins dit moet nog verandert worden.
 - **Not-found-pagina:** een onbekende URL gaat nu automatisch naar `/dailies` (route `**`). Toon in de plaats een verzorgde pagina die zegt dat
   de pagina niet bestaat, met een knop terug naar de homepage. De sidebar blijft zichtbaar, zodat je ook daar een andere pagina kunt kiezen.
 - **Dubbele titel op een pagina met één lijst:** op `/dailies` staat "Dailies" in de `page-header` én in het paneel. Voorlopig blijft dat zo,
