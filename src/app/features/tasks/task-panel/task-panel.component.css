@@ -48,6 +48,6 @@ app-card {
 
 .taskListHeading h2 {
     color: var(--gold);
-    font-family: 'Cinzel', serif;
+    font-family: var(--title-font);
     margin: 0;
 }

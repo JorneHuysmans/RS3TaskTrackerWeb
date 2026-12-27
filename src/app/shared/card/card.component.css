@@ -11,10 +11,10 @@
           edge of that oval. Example: in a card of 400px high the oval reaches 240px down (60%),
           so the light is gone at 144px (60% of 240px).
 
-     2. linear-gradient = from top to bottom (180deg), from --surface to a slightly darker color. */
+     2. linear-gradient = from top to bottom (180deg), from --surface to the slightly darker --surface-deep. */
   background:
     radial-gradient(120% 60% at 50% 0%, oklch(0.78 0.12 78 / 0.06), transparent 60%),
-    linear-gradient(180deg, var(--surface), oklch(0.19 0.014 58));
+    linear-gradient(180deg, var(--surface), var(--surface-deep));
   border-radius: var(--r-lg);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
