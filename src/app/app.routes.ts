@@ -19,7 +19,43 @@ export const routes: Routes = [
       categories: ['dailies'],
     } satisfies TasksPageData,
   },
+  {
+    path: 'monthlies',
+    component: TasksPageComponent,
+    data: {
+      heading: 'Monthlies',
+      subtitle: 'Track monthly activities - auto-reset included',
+      categories: ['monthlies'],
+    } satisfies TasksPageData,
+  },
+  {
+    path: 'weeklies',
+    component: TasksPageComponent,
+    data: {
+      heading: 'Weeklies',
+      subtitle: 'Track weekly activities - auto-reset included',
+      categories: ['weeklies'],
+    } satisfies TasksPageData,
+  },
+  {
+    path: 'rollings',
+    component: TasksPageComponent,
+    data: {
+      heading: 'Rollings',
+      subtitle: 'Track rolling activities - auto-reset included',
+      categories: ['rollings'],
+    } satisfies TasksPageData,
+  },
+  {
+    path: 'overview',
+    component: TasksPageComponent,
+    data: {
+      heading: 'Overview',
+      subtitle: 'Track daily, weekly, monthly and rolling activities - auto-reset included',
+      categories: ['dailies', 'weeklies', 'monthlies', 'rollings'],
+    } satisfies TasksPageData,
+  },
   // '**' matches every other url: the empty one and urls that don't exist. Must be the last route.
-  // Goes to the overview with all lists as soon as that page exists.
-  { path: '**', redirectTo: 'dailies' },
+  // Goes to the overview with all lists.
+  { path: '**', redirectTo: 'overview' },
 ];
