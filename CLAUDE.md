@@ -32,6 +32,8 @@ live countdown tot de volgende reset.
 - **Ik schrijf de code zelf, Claude kijkt ze na.** Claude verandert niets in `src/`, tenzij ik dat expliciet vraag. "Laten we verdergaan met stap X"
   of een idee beschrijven is geen vraag om het te bouwen. Kleine voorbeeldsnippets in de chat mogen wel.
 - Vraag ik Claude wel om iets te bouwen, dan enkel dat stuk. Is er meer nodig om het te doen werken, dan eerst uitleggen en vragen.
+- **Ik build en test zelf.** Claude draait geen build of tests en opent de browser niet, ook niet na eigen wijzigingen, tenzij ik het vraag.
+  Claude zegt wel kort wat ik moet nakijken, en dat het nog niet getest is.
 - Antwoord in het Nederlands.
 
 ## Dataopslag & hosting (beslist)
