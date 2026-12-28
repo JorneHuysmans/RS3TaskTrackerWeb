@@ -8,7 +8,7 @@ description: Use when the user asks for a git commit message, asks to commit cha
 ## Workflow
 
 1. Read `git status` and the full diff. Base the message on the actual changes, not only on the conversation.
-2. If the changes cover more than one topic, propose one commit per topic and name the files in each. Changes to CLAUDE.md always get their own commit, and only when they are lasting (a rule, a decision) or when a big new change starts. Leave it out when only the to-do list or progress changed, and mention that in one line.
+2. If the changes cover more than one topic, propose one commit per topic and name the files in each. Changes to CLAUDE.md always get their own commit, and only for lasting agreements about how we work together. Design decisions about one part of the app, the to-do list and progress are no reason to commit it: leave those parts out, also when an agreement in the same file is committed, and mention that in one line. Exception: when the user explicitly asks for it, commit the whole file, for example to continue on another computer. That holds for that one time only.
 3. If the previous commit is a WIP commit for the same work, propose combining it with this one. Say whether it was already pushed.
 4. Show the full message and wait for the user's approval. This also applies when the user asks to commit in plain words ("commit this"): that request is not the approval.
 5. After approval, commit on the current branch. Push only when the user asks for it.
