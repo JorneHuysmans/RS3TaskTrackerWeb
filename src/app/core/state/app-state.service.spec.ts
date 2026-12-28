@@ -6,6 +6,7 @@ import { testResetScheduleProviders } from '../../testing/reset-schedule-provide
 import { createState, createTask } from '../../testing/test-data';
 import { AppStateStorage } from '../storage/app-state-storage';
 import { AppStateService } from './app-state.service';
+import { TaskCategory } from '../../models/task-category.model';
 
 // Replaces localStorage: returns the state we choose and remembers everything that is saved.
 class FakeAppStateStorage extends AppStateStorage {
@@ -107,5 +108,86 @@ describe('AppStateService', () => {
     vi.advanceTimersByTime(5000);
     service.toggleTask('daily');
     expect(service.appState().dailies[0]).toMatchObject({ isCompleted: false, lastCompletedAt: checkedAt });
+  });
+
+  it('deletes only the given task and saves', async () => {
+    // Arrange
+    const daily1 = createTask({ id: 'delete' });
+    const daily2 = createTask({ id: 'keep' });
+    const savedState = createState({ lastResetCheck: '2026-12-22T09:00:00.000Z', dailies: [daily1, daily2] });
+    const service = await openApp('2026-12-22T10:00:00Z', savedState);
+
+    // Act: delete the task.
+    service.deleteTask('delete');
+
+    // Assert
+    expect(service.appState().dailies.length).toBe(1);
+    expect(service.appState().dailies[0]).toMatchObject({ id: 'keep' });
+    expect(storage.savedStates.length).toBe(1);
+    expect(storage.savedStates[0].dailies[0]).toMatchObject({ id: 'keep' });
+  });
+
+  it.each<TaskCategory>(['dailies', 'weeklies', 'monthlies', 'rollings'])(
+    'adds a new task to %s and saves',
+    async (category) => {
+      // Arrange
+      const task = createTask({ id: 'existing' });
+      const savedState = createState({ lastResetCheck: '2026-12-22T09:00:00.000Z', [category]: [task] });
+      const service = await openApp('2026-12-22T10:00:00Z', savedState);
+
+      // Act
+      service.addTask('new-task', 'a new task', category);
+
+      // Assert
+      expect(service.appState()[category].length).toBe(2);
+      expect(service.appState()[category][0]).toMatchObject({ id: 'existing' });
+      expect(service.appState()[category][1]).toMatchObject({
+        title: 'new-task',
+        notes: 'a new task',
+        isCompleted: false,
+        lastCompletedAt: null,
+      });
+      expect(storage.savedStates.length).toBe(1);
+      expect(storage.savedStates[0][category][0]).toMatchObject({ id: 'existing' });
+      expect(storage.savedStates[0][category][1]).toMatchObject({
+        title: 'new-task',
+        notes: 'a new task',
+        isCompleted: false,
+        lastCompletedAt: null,
+      });
+    },
+  );
+
+  it('edits only the title and notes of the given task and saves', async () => {
+    // Arrange
+    const daily1 = createTask({
+      id: 'daily1',
+      title: 'title of daily1',
+      notes: 'notes of daily1',
+      isCompleted: true,
+      lastCompletedAt: '2026-12-22T08:00:00.000Z',
+    });
+    const daily2 = createTask({
+      id: 'daily2',
+      title: 'title of daily2',
+      notes: 'notes of daily2',
+      isCompleted: true,
+      lastCompletedAt: '2026-12-22T08:00:00.000Z',
+    });
+    const savedState = createState({ lastResetCheck: '2026-12-22T09:00:00.000Z', dailies: [daily1, daily2] });
+    const service = await openApp('2026-12-22T10:00:00Z', savedState);
+
+    // Act
+    service.editTask('daily1', 'new title of daily1', 'new notes of daily1');
+
+    // Assert
+    // Spreading: `...daily1` copies all properties of daily1 into a new object.
+    // The properties after it replace the copied ones, because the last value wins.
+    // So the order matters: with `...daily1` at the end, the old title and notes would win.
+    // daily1 itself does not change.
+    const editedDaily = { ...daily1, title: 'new title of daily1', notes: 'new notes of daily1' };
+    expect(service.appState().dailies).toEqual([editedDaily, daily2]);
+    expect(storage.savedStates.length).toBe(1);
+    expect(storage.savedStates[0].dailies).toEqual([editedDaily, daily2]);
   });
 });
