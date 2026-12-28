@@ -34,6 +34,8 @@ live countdown tot de volgende reset.
 - Vraag ik Claude wel om iets te bouwen, dan enkel dat stuk. Is er meer nodig om het te doen werken, dan eerst uitleggen en vragen.
 - **Ik build en test zelf.** Claude draait geen build of tests en opent de browser niet, ook niet na eigen wijzigingen, tenzij ik het vraag.
   Claude zegt wel kort wat ik moet nakijken, en dat het nog niet getest is.
+- **Claude zegt het als er tests ontbreken**, ten laatste voor een commit: welke en waarom. Vooral voor logica (services, berekeningen, validatie),
+  niet voor kleuren en layout.
 - Antwoord in het Nederlands.
 
 ## Dataopslag & hosting (beslist)
