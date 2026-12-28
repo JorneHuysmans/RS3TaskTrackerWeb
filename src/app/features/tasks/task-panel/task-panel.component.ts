@@ -10,9 +10,10 @@ import { ResetService } from '../../../core/reset/reset.service';
 import { formatCountdown } from '../../../shared/countdown/format-countdown';
 import { TaskFormValue } from '../../../models/task-item.model';
 import { TaskFormComponent } from '../task-form/task-form.component';
+import { ProgressBarComponent } from '../../../shared/progress-bar/progress-bar.component';
 
 @Component({
-  imports: [TaskRowComponent, CardComponent, TitleCasePipe, CountdownComponent, TaskFormComponent],
+  imports: [TaskRowComponent, CardComponent, TitleCasePipe, CountdownComponent, TaskFormComponent, ProgressBarComponent],
   selector: 'app-task-panel',
   styleUrl: './task-panel.component.css',
   templateUrl: './task-panel.component.html',
@@ -50,6 +51,7 @@ export class TaskPanelComponent {
     const timeTillReset = nextReset.getTime() - this._appstateService.now().getTime();
     return formatCountdown(timeTillReset);
   });
+  readonly amountOfCompletedTasks = computed(() => this.taskList().filter((task => task.isCompleted)).length);
 
   onToggle(id: string) {
     this._appstateService.toggleTask(id);

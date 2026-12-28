@@ -1,0 +1,5 @@
+<span>{{ completed() }}/{{ total() }}</span>
+<div class="progress-bar" role="progressbar" aria-label="Completed" [attr.aria-valuenow]="percentage()">
+  <div class="progress-fill" [class.is-completed]="percentage() === 100" [style.width.%]="percentage()"></div>
+</div>
+<span class="percentage">{{ percentage() }}%</span>

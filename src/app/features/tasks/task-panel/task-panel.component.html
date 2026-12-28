@@ -5,6 +5,9 @@
       <app-countdown [countdown]="countdown" />
     }
   </div>
+  @if (taskList().length > 0) {
+    <app-progress-bar [completed]="amountOfCompletedTasks()" [total]="taskList().length"/>
+  }
   <div class="column-title-bar" [class.is-empty]="taskList().length === 0">
     <span>Task</span>
     <span class="note-column-title">Notes</span>

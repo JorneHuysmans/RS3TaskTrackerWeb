@@ -1,0 +1,35 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+}
+
+.progress-bar {
+    /* flex: 1 makes de div take up any remaining space */
+    flex: 1;
+    height: 4px;
+    background: var(--bg-deep);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    /* height 100% means is 100% height of its parent */
+    height: 100%;
+    background: linear-gradient(90deg, var(--moss-deep), var(--moss));
+    border-radius: 2px;
+    /* gives an animation when toggling a task complete or incomplete instead of like instant color changing of the progressbar. */
+    transition: width 300ms;
+}
+
+.progress-fill.is-completed {
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+}
+
+.percentage {
+    color: var(--gold);
+    font-family: var(--mono-font);
+    font-weight: 500;
+}
