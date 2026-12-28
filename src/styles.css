@@ -109,4 +109,6 @@ body {
 
   /* The font-family used for titles: pageheader title, task panel title, add task form header title */
   --title-font: 'Cinzel', serif;
+  /* The font-family used for: countdown timer, progressbar percentage text */
+  --mono-font: 'JetBrains Mono', ui-monospace, monospace;
 }

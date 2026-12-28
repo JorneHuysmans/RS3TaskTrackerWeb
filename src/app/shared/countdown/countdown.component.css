@@ -1,28 +1,29 @@
 /* Angular puts <app-countdown> in the page as a real element. :host selects that element itself,
    so it can be styled without an extra div around the content. */
 :host {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    /* Makes all digits equally wide, otherwise the text shifts a little every second. */
-    font-variant-numeric: tabular-nums;
-    background: var(--bg-deep);
-    border-radius: 1.75rem;
-    padding: 0.2rem 0.5rem;
-    color: var(--text-dim);
-    border: 1px solid var(--border);
-    font-size: 0.75rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  /* In a monospace font all digits are equally wide, otherwise the text shifts a little every second. */
+  /* When you use a none monospace font you can use font-variant-numeric: tabular-nums; to avoid the shifts */
+  font-family: var(--mono-font);
+  background: var(--bg-deep);
+  border-radius: 1.75rem;
+  padding: 0.2rem 0.5rem;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
 }
 
 /* The dot. ::before adds an extra element inside <app-countdown>, before its content.
    It only exists in css, so the html stays clean. */
 :host::before {
-    content: ''; /* Required: without content, ::before is not shown. */ 
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--gold);
-    /* Glow around the dot */
-    box-shadow: 0 0 5px var(--gold);
-    align-self: center;
+  content: ''; /* Required: without content, ::before is not shown. */
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--gold);
+  /* Glow around the dot */
+  box-shadow: 0 0 5px var(--gold);
+  align-self: center;
 }
