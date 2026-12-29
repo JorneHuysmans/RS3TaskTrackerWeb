@@ -1,0 +1,54 @@
+:host {
+  padding: 1.25rem;
+}
+
+.header-container {
+  display: flex;
+  gap: 10px;
+  font-family: var(--title-font);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+}
+
+.icon-container {
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  color: var(--bg-deep);
+  font-weight: 700;
+  font-size: 1.35rem;
+  /* Flexbox centers the R in the circle:
+       - justify-content: along the direction of the flexbox. That is a row by default, so horizontal.
+       - align-items: across that direction, so vertical.
+       With flex-direction: column the two are swapped. */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* The ring around the circle. An outline is a second line around an element, outside its border.
+       It follows the border-radius, so here it is round too. Differences with a border:
+       - it takes up no space: it is drawn over the area around the element and moves nothing.
+       - it can have a gap between itself and the element: outline-offset.
+       Browsers also use it to show which button or link has the keyboard focus. */
+  outline: 1px solid var(--gold-deep);
+  /* The gap between the circle and the ring. The background of the sidebar is visible in it. */
+  outline-offset: 2px;
+  /* Never get narrower when there is too little room, otherwise the circle becomes an oval. */
+  flex-shrink: 0;
+}
+
+.title-version-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.title-text {
+  font-weight: 500;
+  font-size: 1.35rem;
+}
+
+.version-text {
+  color: var(--text-mute);
+  font-family: var(--mono-font);
+  font-size: 0.8rem;
+}
