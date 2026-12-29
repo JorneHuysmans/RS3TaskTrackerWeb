@@ -1,14 +1,30 @@
 :host {
+  display: block;
+  /* "Keep an eye on my width", for the @container at the bottom of this file.
+     Here it is the width of this one list, not of the whole page. */
+  container-type: inline-size;
+}
+
+app-card {
+  max-width: 48rem;
+  /* The normal sizes, for a list with enough room. A narrow list makes some of them smaller,
+     at the bottom of this file. They are here and not on :host, because :host is the element
+     that is measured, and that one can't be changed by its own @container.
+     - --task-gap: the space on both sides of the line between title and notes.
+     - --task-padding-x: the space on the left and right inside a row.
+     - --task-padding-y: the space above and below the text in a row. */
   --task-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   --task-gap: 1.5rem;
   --task-padding-x: 1.25rem;
   --task-padding-y: 0.75rem;
   --task-padding: var(--task-padding-y) var(--task-padding-x);
   --edit-button-width: 2.5rem;
-}
-
-app-card {
-  max-width: 48rem;
+  /* Puts the parts below each other: title, progress bar, column titles, tasks, add button.
+     max-height: the card is as high as its content, but never higher than the room it gets.
+     Do the tasks not fit? Then .task-list has to become smaller, see there. */
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
 }
 
 .panel-header {
@@ -68,6 +84,21 @@ app-card {
   flex-direction: column;
   gap: 6px;
   margin-bottom: 12px;
+  /* This is the part that scrolls when the card is full.
+     - min-height: 0 = the list may become lower than all its tasks together.
+     - overflow-y: auto = the tasks that don't fit are reached by scrolling. The scrollbar only
+       shows when it is needed.
+     The title, progress bar and add button are outside this list, so they stay in place. */
+  min-height: 0;
+  overflow-y: auto;
+  /* A thin scrollbar that always keeps its place, moved into the empty edge of the card.
+   This way the rows stay as wide as the column titles. */
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  /* 2px of space between the rows and the scrollbar. */
+  padding-right: 2px;
+  /* -12px = the 10px of the scrollbar + those 2px. */
+  margin-right: -12px;
 }
 
 /* The box around the form: a div when adding a task, <app-task-form> itself when editing one. */
@@ -138,4 +169,22 @@ app-card {
   margin: 0;
   padding: var(--task-padding);
   color: var(--text-mute);
+}
+
+/* Read this as: "only if this list is 20rem wide or narrower, use these sizes instead".
+   20rem = 20 x the font size of the page. With the current 16px that is 20 x 16 = 320px.
+   This happens when four lists are next to each other in a window that is not very wide.
+   There is little room for text then, so we take it from the empty space:
+   less empty space = more room for the title and the notes.
+   Is the list wider than 20rem? Then the browser skips this block and the normal sizes stay.
+   This block has to be below the normal sizes: with two equal rules the last one wins. */
+@container (max-width: 20rem) {
+  app-card {
+    /* Normally 1.5rem: the text comes closer to the line between title and notes. */
+    --task-gap: 0.5rem;
+    /* Normally 1.25rem: the text comes closer to the left and right side of the row. */
+    --task-padding-x: 0.5rem;
+    /* Normally 1.125rem (see card.component.css): the rows come closer to the edge of the card. */
+    padding: 0.75rem;
+  }
 }

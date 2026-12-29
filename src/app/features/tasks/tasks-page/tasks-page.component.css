@@ -1,5 +1,49 @@
-/* The space around the panels. It is set here and not on the card, so the card stays reusable. */
+/* The story of this file:
+   1. Normally all lists are below each other, in one column. That always fits, also on a phone.
+   2. Is there enough room? Then the overview puts the four lists next to each other.
+
+   Sizes are in rem: 1rem = the font size of the page (now 16px). So 56rem = 56 x that font size. */
+
 :host {
   display: block;
-  padding: 1.25rem 1.875rem;
+  /* "Keep an eye on my width." Without this line, @container below has nothing to look at.
+     inline-size = the width. */
+  container-type: inline-size;
+  /* As high as the area below the page header. .panel-grid needs this to know what 100% high is. */
+  height: 100%;
+}
+
+/* The box around the lists. It is a separate div, because an element can't react to its own width:
+   :host is measured, .panel-grid changes. */
+.panel-grid {
+  display: grid;
+  /* One column, so every list goes below the previous one. This is the version for little room.
+     minmax(0, 1fr): the column takes all the room, and a long word can't make it wider than that. */
+  grid-template-columns: minmax(0, 1fr);
+  /* The space between the lists. */
+  gap: 1rem;
+  /* The space around all lists together. */
+  padding: 1rem;
+}
+
+/* Read this as: "only if :host is 56rem wide or wider, also use the css between these braces".
+   It looks at the room for the lists and not at the whole window: the sidebar is not included.
+   Is there less room? Then the browser skips this block, and the one column from above stays. */
+@container (min-width: 56rem) {
+  /* Only the overview: is-overview is set in the html when there is more than one list.
+     Four columns, so the four lists come next to each other. Every column is equally wide:
+     - 0: they may shrink as far as needed, so all four always fit.
+     - 48rem: they never get wider than this, the same maximum as the card in task-panel. */
+  .panel-grid.is-overview {
+    grid-template-columns: repeat(4, minmax(0, 48rem));
+  }
+
+  /* Every page, also with one list: the lists may not get higher than the screen.
+     The grid is exactly as high as :host, and its only row takes that height. A long list has to
+     stay within it, so the tasks scroll inside the card (see .task-list in task-panel).
+     With the lists below each other this doesn't apply: then the whole page scrolls. */
+  .panel-grid {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+  }
 }

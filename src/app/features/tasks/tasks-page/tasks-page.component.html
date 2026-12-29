@@ -1,3 +1,5 @@
-@for (category of categories(); track category) {
-  <app-task-panel [category]="category" />
-}
+<div class="panel-grid" [class.is-overview]="categories().length > 1">
+  @for (category of categories(); track category) {
+    <app-task-panel [category]="category" />
+  }
+</div>
