@@ -51,7 +51,7 @@ export class TaskPanelComponent {
     const timeTillReset = nextReset.getTime() - this._appstateService.now().getTime();
     return formatCountdown(timeTillReset);
   });
-  readonly amountOfCompletedTasks = computed(() => this.taskList().filter((task => task.isCompleted)).length);
+  readonly taskCount = computed(() => this._appstateService.countTasks([this.category()]));
 
   onToggle(id: string) {
     this._appstateService.toggleTask(id);

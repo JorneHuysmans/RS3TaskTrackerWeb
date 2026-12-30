@@ -5,8 +5,8 @@
       <app-countdown [countdown]="countdown" />
     }
   </div>
-  @if (taskList().length > 0) {
-    <app-progress-bar [completed]="amountOfCompletedTasks()" [total]="taskList().length"/>
+  @if (taskCount().total > 0) {
+    <app-progress-bar [completed]="taskCount().completed" [total]="taskCount().total"/>
   }
   <div class="column-title-bar" [class.is-empty]="taskList().length === 0">
     <span>Task</span>

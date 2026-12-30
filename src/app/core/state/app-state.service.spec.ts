@@ -190,4 +190,53 @@ describe('AppStateService', () => {
     expect(storage.savedStates.length).toBe(1);
     expect(storage.savedStates[0].dailies).toEqual([editedDaily, daily2]);
   });
+
+  it('countTasks counts only the tasks of the given category', async () => {
+    // Arrange: the weekly must not be counted.
+    // Completed earlier on the day the app is opened, so nothing is reset.
+    const completed = { isCompleted: true, lastCompletedAt: '2026-12-22T08:00:00.000Z' };
+    const savedState = createState({
+      lastResetCheck: '2026-12-22T09:00:00.000Z',
+      dailies: [createTask({ id: 'd1', ...completed }), createTask({ id: 'd2' }), createTask({ id: 'd3' })],
+      weeklies: [createTask({ id: 'w1', ...completed })],
+    });
+    const service = await openApp('2026-12-22T10:00:00Z', savedState);
+
+    // Act and assert
+    expect(service.countTasks(['dailies'])).toEqual({ completed: 1, total: 3 });
+  });
+
+  it('countTasks adds up the tasks of all given categories', async () => {
+    // Arrange: a different number of tasks in every list, so a skipped or doubled list is noticed.
+    // Completed earlier on the day the app is opened, so nothing is reset.
+    const completed = { isCompleted: true, lastCompletedAt: '2026-12-22T08:00:00.000Z' };
+    const savedState = createState({
+      lastResetCheck: '2026-12-22T09:00:00.000Z',
+      dailies: [createTask({ id: 'd1', ...completed })],
+      weeklies: [createTask({ id: 'w1', ...completed }), createTask({ id: 'w2' })],
+      monthlies: [createTask({ id: 'm1' }), createTask({ id: 'm2' }), createTask({ id: 'm3' })],
+      rollings: [
+        createTask({ id: 'r1', ...completed }),
+        createTask({ id: 'r2', ...completed }),
+        createTask({ id: 'r3' }),
+        createTask({ id: 'r4' }),
+      ],
+    });
+    const service = await openApp('2026-12-22T10:00:00Z', savedState);
+
+    // Act
+    const count = service.countTasks(['dailies', 'weeklies', 'monthlies', 'rollings']);
+
+    // Assert
+    expect(count).toEqual({ completed: 4, total: 10 });
+  });
+
+  it('countTasks returns 0 for an empty list', async () => {
+    // Arrange
+    const savedState = createState({ lastResetCheck: '2026-12-22T09:00:00.000Z' });
+    const service = await openApp('2026-12-22T10:00:00Z', savedState);
+
+    // Act and assert
+    expect(service.countTasks(['dailies'])).toEqual({ completed: 0, total: 0 });
+  });
 });

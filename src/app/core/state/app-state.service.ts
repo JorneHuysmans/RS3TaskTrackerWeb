@@ -31,6 +31,7 @@ export class AppStateService {
       this._now.set(new Date());
     }, 1000);
   }
+
   addTask(taskTitle: string, taskNotes: string, category: TaskCategory): void {
     const task: TaskItem = {
       id: crypto.randomUUID(),
@@ -48,14 +49,17 @@ export class AppStateService {
       return { ...appState, [category]: [...appState[category], task] };
     });
   }
+
   deleteTask(id: string): void {
     this.updateAllLists((tasks) => tasks.filter((task) => task.id !== id));
   }
+
   editTask(id: string, updatedTitle: string, updatedNotes: string): void {
     this.updateAllLists((tasks) =>
       tasks.map((task) => (task.id === id ? { ...task, title: updatedTitle, notes: updatedNotes } : task)),
     );
   }
+
   toggleTask(id: string): void {
     this.updateAllLists((tasks) =>
       tasks.map((task) =>
@@ -69,6 +73,20 @@ export class AppStateService {
       ),
     );
   }
+
+  countTasks(categories: TaskCategory[]): { completed: number; total: number } {
+    let completed: number = 0;
+    let total: number = 0;
+
+    categories.forEach((category) => {
+      const tasks = this.appState()[category];
+      completed += tasks.filter((task) => task.isCompleted).length;
+      total += tasks.length;
+    });
+
+    return { completed, total };
+  }
+
   private updateAllLists(updateList: (tasks: TaskItem[]) => TaskItem[]): void {
     this.updateState((appState) => ({
       ...appState,
@@ -78,6 +96,7 @@ export class AppStateService {
       rollings: updateList(appState.rollings),
     }));
   }
+
   private updateState(updater: (state: AppState) => AppState): void {
     if (!this._isLoaded()) {
       console.warn('State update ignored: app state is not loaded yet.');
@@ -86,6 +105,7 @@ export class AppStateService {
     this._appState.update((currAppState) => updater(currAppState));
     this._appStateStorage.save(this._appState());
   }
+
   private applyResets(): void {
     const result = this._resetService.applyResets(this._appState(), new Date());
     this._appState.set(result.state);
