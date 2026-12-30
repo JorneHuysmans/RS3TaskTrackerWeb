@@ -5,3 +5,16 @@
     <span class="version-text">v{{ version }}</span>
   </div>
 </div>
+<p class="nav-subsection-title">Routines</p>
+<nav>
+  @for (link of links; track link.path) {
+    <a class="nav-link" [routerLink]="link.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+      @let count = countTasks(link.categories);
+      <app-icon [shape]="link.icon" [number]="link.iconNumber" />
+      {{ link.label }}
+      @if (count.total > 0) {
+        <span class="task-counter">{{ count.completed }}/{{ count.total }}</span>
+      }
+    </a>
+  }
+</nav>

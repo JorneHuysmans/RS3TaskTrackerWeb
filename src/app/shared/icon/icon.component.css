@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  /* Never get narrower when there is too little room. */
+  flex-shrink: 0;
+}
+
+svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  /* Only draw the lines, do not fill the shape. */
+  fill: none;
+  /* currentColor = the text color of the element around the icon, so the icon follows it, e.g. on hover. */
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+text {
+  /* Text in an svg is the other way around: it is filled and has no line around it. */
+  fill: currentColor;
+  stroke: none;
+  /* These px are units of the 24 by 24 grid, so the number scales with the icon. */
+  font-size: 10.5px;
+  font-weight: 500;
+  /* The middle of the number is placed on x, so 1 and 30 are both centered. */
+  text-anchor: middle;
+}

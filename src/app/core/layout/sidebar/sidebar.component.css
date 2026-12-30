@@ -1,5 +1,12 @@
 :host {
-  padding: 1.25rem;
+  /* Space between the content and the sides of the sidebar.
+       The gold bar uses it too, so it always stays at the edge. */
+  --sidebar-padding-x: 0.75rem;
+  /* Space left and right in a link.
+       The section title uses it too, so its text always lines up with the text of the links. */
+  --link-padding-x: 0.8rem;
+
+  padding: 1.25rem var(--sidebar-padding-x);
 }
 
 .header-container {
@@ -7,7 +14,7 @@
   gap: 10px;
   font-family: var(--title-font);
   border-bottom: 1px solid var(--border);
-  padding-bottom: 1.25rem;
+  padding: 0 0.5rem 1.25rem;
 }
 
 .icon-container {
@@ -51,4 +58,83 @@
   color: var(--text-mute);
   font-family: var(--mono-font);
   font-size: 0.8rem;
+}
+
+.nav-link {
+  display: flex;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 0.7rem var(--link-padding-x);
+  /* So the active link does not jump 1px */
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  align-items: center;
+  /* Space between the icon and the text. */
+  gap: 0.6rem;
+  /* The link itself stays where it is. This only makes it the starting point
+       for the position: absolute of the gold bar (::before) below. */
+  position: relative;
+}
+
+.nav-link:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* No space: ONE element that has both classes.
+     <a class="nav-link is-active"> */
+.nav-link.is-active {
+  color: var(--gold);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.nav-subsection-title {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--text-mute);
+  margin-top: 2rem;
+  margin-bottom: 1.25rem;
+  padding-left: var(--link-padding-x);
+}
+
+.task-counter {
+  margin-left: auto;
+  font-family: var(--mono-font);
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 0.2rem 0.6rem;
+  background: var(--bg-deep);
+  color: var(--text-dim);
+}
+
+/* With a space: TWO elements, a .task-counter somewhere INSIDE an .is-active.
+     <a class="is-active"> <span class="task-counter"> </a> */
+.is-active .task-counter {
+  border-color: var(--gold-deep);
+  color: var(--gold);
+}
+
+/* The gold bar next to the active link.
+     No space: both classes are on the same <a>, and ::before belongs to that <a>. */
+.nav-link.is-active::before {
+  /* Without content, ::before does not draw anything */
+  content: '';
+  /* Takes up no space, so the text does not move. top, bottom and left are measured from the
+       closest parent with a position: here .nav-link. Without position: relative on the link,
+       they are measured from the whole page, and the bar becomes as tall as the screen. */
+  position: absolute;
+  /* Distance to the top and bottom edge of the link. Both together also set the height:
+       the height of the link minus 2 x 6px. */
+  top: 6px;
+  bottom: 6px;
+  /* Distance to the left edge of the link. 0 is against that edge, positive moves the bar to the
+       right (into the link), negative to the left (out of the link).
+       Here it moves left by exactly the padding of the sidebar, so it ends up at the edge.
+       calc(-1 * ...) makes the variable negative, because -var(...) does not work in css. */
+  left: calc(-1 * var(--sidebar-padding-x));
+  width: 3px;
+  background: var(--gold);
+  border-radius: 0 2px 2px 0;
 }
