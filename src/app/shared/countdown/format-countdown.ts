@@ -17,6 +17,7 @@ export function formatCountdown(milliseconds: number): string {
     // Concatenate hours, minutes and seconds together with a ':'
     return [hours, minutes, seconds].map((part) => String(part).padStart(2, '0')).join(':');
   }
-  // If countdown is 24 hours or longer. We return the format => '1d 14h' or '1d'
-  return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+  // 24 hours or longer: always show the hours and minutes too, also when they are 0.
+  // Only '2d' would look like exactly two days. The seconds don't matter at this length.
+  return `${days}d ${hours}h ${minutes}m`;
 }

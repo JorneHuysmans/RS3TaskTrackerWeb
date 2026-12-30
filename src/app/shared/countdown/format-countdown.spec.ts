@@ -18,10 +18,10 @@ describe('formatCountdown', () => {
     ['single digits', HOUR + 2 * MINUTE + 3 * SECOND, '01:02:03'],
     ['double digits', 12 * HOUR + 34 * MINUTE + 56 * SECOND, '12:34:56'],
     ['one millisecond less than a day', DAY - 1, '23:59:59'],
-    ['exactly one day', DAY, '1d'],
-    ['a day and some hours', DAY + 3 * HOUR, '1d 3h'],
-    ['days with minutes but no whole hour', 6 * DAY + 59 * MINUTE, '6d'],
-    ['the longest month', 30 * DAY + 23 * HOUR, '30d 23h'],
+    ['exactly one day', DAY, '1d 0h 0m'],
+    ['a day and some hours', DAY + 3 * HOUR, '1d 3h 0m'],
+    ['days with minutes but no whole hour', 6 * DAY + 59 * MINUTE, '6d 0h 59m'],
+    ['the longest month', 30 * DAY + 23 * HOUR + 59 * MINUTE, '30d 23h 59m'],
     // each %s stands for a value in the it.each-array elements.
     // e.g. 'formats a negative duration (-5000 ms) as 00:00:00'
   ])('formats %s (%s ms) as %s', (_description, milliseconds, expected) => {
