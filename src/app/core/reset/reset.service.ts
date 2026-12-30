@@ -45,6 +45,9 @@ export class ResetService {
   nextSharedReset(category: TaskCategory, now: Date): Date | null {
     return this.schedules[category].nextSharedReset(now);
   }
+  nextTaskReset(category: TaskCategory, task: TaskItem, now: Date): Date | null {
+    return this.schedules[category].nextTaskReset(task, now);
+  }
   private resetTasks(tasks: TaskItem[], resetSchedule: ResetSchedule, lastCheck: Date, now: Date): TaskItem[] {
     // Create a variable which holds a function to be reused in this scope.
     // The function checks whether a task needs to be reset or not.

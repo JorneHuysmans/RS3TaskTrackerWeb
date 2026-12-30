@@ -28,7 +28,12 @@
           (deleteTask)="onDeleteTask(task.id)"
         />
       } @else {
-        <app-task-row [taskItem]="task" (toggle)="onToggle($event)" (edit)="onEdit($event)" />
+        <app-task-row
+          [taskItem]="task"
+          [countdown]="taskCountdown(task)"
+          (toggle)="onToggle($event)"
+          (edit)="onEdit($event)"
+        />
       }
     } @empty {
       @if(isLoaded() && !isAddingNewTask()){

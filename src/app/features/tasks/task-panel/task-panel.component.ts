@@ -8,7 +8,7 @@ import { CardComponent } from '../../../shared/card/card.component';
 import { CountdownComponent } from '../../../shared/countdown/countdown.component';
 import { ResetService } from '../../../core/reset/reset.service';
 import { formatCountdown } from '../../../shared/countdown/format-countdown';
-import { TaskFormValue } from '../../../models/task-item.model';
+import { TaskFormValue, TaskItem } from '../../../models/task-item.model';
 import { TaskFormComponent } from '../task-form/task-form.component';
 import { ProgressBarComponent } from '../../../shared/progress-bar/progress-bar.component';
 
@@ -43,15 +43,15 @@ export class TaskPanelComponent {
     });
     return list;
   });
-  readonly countdown = computed(() => {
-    const nextReset = this._resetService.nextSharedReset(this.category(), this._appstateService.now());
-    if (nextReset === null) {
-      return null;
-    }
-    const timeTillReset = nextReset.getTime() - this._appstateService.now().getTime();
-    return formatCountdown(timeTillReset);
-  });
+  readonly countdown = computed(() =>
+    this.formatTimeUntil(this._resetService.nextSharedReset(this.category(), this._appstateService.now())),
+  );
   readonly taskCount = computed(() => this._appstateService.countTasks([this.category()]));
+
+  // Only completed rollings have their own reset, for all other tasks this is null.
+  taskCountdown(task: TaskItem): string | null {
+    return this.formatTimeUntil(this._resetService.nextTaskReset(this.category(), task, this._appstateService.now()));
+  }
 
   onToggle(id: string) {
     this._appstateService.toggleTask(id);
@@ -86,5 +86,10 @@ export class TaskPanelComponent {
   onAddTask(taskFormValue: TaskFormValue) {
     this._appstateService.addTask(taskFormValue.title.trim(), taskFormValue.notes.trim(), this.category());
     this.isAddingNewTask.set(false);
+  }
+
+  // Used by both countdowns: the one next to the title and the one in a completed rolling.
+  private formatTimeUntil(reset: Date | null): string | null {
+    return reset === null ? null : formatCountdown(reset.getTime() - this._appstateService.now().getTime());
   }
 }

@@ -8,4 +8,7 @@
       <app-icon shape="pencil" />
     </span>
   </button>
+  @if (countdown(); as countdown) {
+    <app-countdown class="task-countdown" [countdown]="countdown" />
+  }
 </div>

@@ -1,6 +1,12 @@
 /* The box around both buttons. It has the colors, so the edit button also turns green. */
 .task-row {
-  display: flex;
+  /* First row: the toggle button and the edit button. The countdown, if there is one, gets a second row.
+     minmax(0, 1fr): the toggle button takes all the space that is left, but a long word can't push
+     the edit button away. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--edit-button-width);
+  /* The starting point for the position: absolute of .task-toggle-button::after. */
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -41,15 +47,19 @@
 
   display: grid;
   grid-template-columns: var(--task-columns);
-  /* Takes all the space that the edit button leaves. */
-  flex: 1;
-  /* Lets the button become narrower than its text, so a long word can't push the edit button away. */
-  min-width: 0;
   text-align: left;
   gap: var(--task-gap);
 
   /* A browser normally does not break up a word into multiple lines, with break-word on overflow-wrap it does. */
   overflow-wrap: break-word;
+}
+
+/* An invisible layer over the whole row that belongs to the button. This way a click on or next to the
+   countdown also toggles the task, although the countdown is not inside the button. */
+.task-toggle-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .task-title {
@@ -75,7 +85,27 @@
   border-left-color: var(--moss-deep);
 }
 
+/* On its own row at the bottom right, also below the edit button. In the green of a completed task. */
+.task-countdown {
+  /* From the first to the last column. */
+  grid-column: 1 / -1;
+  justify-self: end;
+  /* No space above it: the padding of the buttons already gives that. */
+  margin: 0 var(--task-padding-y) var(--task-padding-y);
+  color: var(--moss-text-dim);
+  background: var(--input-bg);
+  border-color: var(--moss-deep);
+}
+
+/* The dot. */
+.task-countdown::before {
+  background: var(--moss);
+  box-shadow: 0 0 5px var(--moss);
+}
+
 .edit-button {
+  /* Puts this button above the invisible layer of the toggle button, otherwise you can't click it. */
+  position: relative;
   display: grid;
   width: var(--edit-button-width);
   /* Same space above and below as the toggle button, so both lines are equally high. */
