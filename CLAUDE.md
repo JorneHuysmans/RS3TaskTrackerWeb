@@ -95,6 +95,10 @@ router-outlet
 - **Met streepjes** (`add-task-button`), zoals de css-variabelen.
 - **Alles van één element bij elkaar:** eerst de basis, dan `:hover`, `:focus`, `:disabled` en de toestanden. Verder dezelfde volgorde als in de HTML.
 - **Geen losse `button`** als selector, want een component kan later meerdere knoppen krijgen.
+- **Een gedeelde css-variabele enkel voor waarden die bij elkaar horen**, dus als iets scheef komt te staan wanneer je er maar één aanpast.
+  Bv. de padding van de sidebar en de positie van het gouden streepje, of de padding van de links en de titel erboven.
+  Dezelfde waarde op meerdere plaatsen is op zich geen reden: `1.25rem` die toevallig vaker voorkomt, blijft gewoon `1.25rem`.
+  Gebruikt één component de variabele, dan staat ze op `:host`; gebruiken meerdere componenten ze, dan in `styles.css`.
 
 ### Niet vergeten
 - Lege lijst (melding, en 0% in plaats van delen door 0) en de toestand zolang `isLoaded` nog `false` is.
