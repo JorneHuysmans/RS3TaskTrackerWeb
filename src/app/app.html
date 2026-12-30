@@ -1,8 +1,12 @@
-<app-sidebar />
+<app-sidebar [class.is-open]="isSidebarOpen()" (linkClick)="closeSidebar()" />
+@if (isSidebarOpen()) {
+  <!-- The dark layer over the page. A click next to the sidebar closes it. -->
+  <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+}
 <main>
   <!-- pageData() is undefined while the app is starting. 'as page' gives the value a short name to use below. -->
   @if (pageData(); as page) {
-    <app-page-header [heading]="page.heading" [subtitle]="page.subtitle" />
+    <app-page-header [heading]="page.heading" [subtitle]="page.subtitle" (menuClick)="openSidebar()" />
   }
   <div class="page-content">
     <!-- The router puts the page of the current route here, e.g. tasks-page. -->

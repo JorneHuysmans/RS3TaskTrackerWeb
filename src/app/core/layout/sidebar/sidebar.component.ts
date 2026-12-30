@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, output } from '@angular/core';
 
 import { version } from '../../../../../package.json';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -25,6 +25,8 @@ export class SidebarComponent {
   private readonly _appstateService = inject(AppStateService);
   protected readonly version = version;
   protected readonly links = sidebarLinks;
+  // Only reports the click, app closes the sidebar on a narrow screen.
+  readonly linkClick = output<void>();
 
   protected countTasks(categories: TaskCategory[]): { completed: number; total: number } {
     return this._appstateService.countTasks(categories);

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 
 import { SidebarComponent } from './core/layout/sidebar/sidebar.component';
@@ -10,10 +10,15 @@ import { PageData } from './models/page-data.model';
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
+  // Listens to the whole page, so Escape works wherever the focus is.
+  host: { '(document:keydown.escape)': 'closeSidebar()' },
 })
 export class App {
   // The router is a service of Angular. It knows which url is open and which route belongs to it.
   private readonly _router = inject(Router);
+
+  // Only matters on a narrow screen. On a wide screen the css always shows the sidebar.
+  protected readonly isSidebarOpen = signal(false);
 
   // The heading and subtitle for the page header. They are in 'data' of the current route (see app.routes.ts).
   protected readonly pageData = computed(() => {
@@ -33,4 +38,12 @@ export class App {
     // Angular doesn't know what is inside 'data', so we tell TypeScript with 'as'.
     return currentRoute?.data as PageData | undefined;
   });
+
+  protected openSidebar(): void {
+    this.isSidebarOpen.set(true);
+  }
+
+  protected closeSidebar(): void {
+    this.isSidebarOpen.set(false);
+  }
 }

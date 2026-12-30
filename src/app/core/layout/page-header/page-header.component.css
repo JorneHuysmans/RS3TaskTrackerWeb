@@ -10,6 +10,30 @@
     padding: 1rem;
 }
 
+.menu-button {
+  /* Hidden on a wide screen, because the sidebar is always visible there. */
+  display: none;
+  align-self: center;
+  padding: 0.5rem;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  color: var(--gold);
+  background: var(--surface);
+}
+
+/* Keep 85rem the same as in app.css: there the sidebar collapses. A css variable does not work in @media. */
+@media (max-width: 85rem) {
+  .menu-button {
+    display: block;
+  }
+}
+
 h1 {
     margin: 0;
     color: var(--gold);

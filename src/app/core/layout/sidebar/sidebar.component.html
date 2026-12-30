@@ -8,7 +8,13 @@
 <p class="nav-subsection-title">Routines</p>
 <nav>
   @for (link of links; track link.path) {
-    <a class="nav-link" [routerLink]="link.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+    <a
+      class="nav-link"
+      [routerLink]="link.path"
+      routerLinkActive="is-active"
+      ariaCurrentWhenActive="page"
+      (click)="linkClick.emit()"
+    >
       @let count = countTasks(link.categories);
       <app-icon [shape]="link.icon" [number]="link.iconNumber" />
       {{ link.label }}

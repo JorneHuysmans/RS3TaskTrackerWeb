@@ -1,11 +1,14 @@
 /* :host = the element of this component itself, here <app-root> (see index.html).
    It is not the parent: it is the tag that Angular puts this component's HTML into. */
 :host {
+  /* The sidebar is equally wide as a column and when it floats above the page. */
+  --sidebar-width: 15rem;
+
   display: grid;
-  /* Two columns: the sidebar is 15rem wide, main gets the rest.
+  /* Two columns: the sidebar has a fixed width, main gets the rest.
        1rem = the base text size of the browser, usually 16px.
        1fr = one fraction (share) of the space that is left. */
-  grid-template-columns: 15rem 1fr;
+  grid-template-columns: var(--sidebar-width) 1fr;
   /* One row, exactly as high as the screen. The 0 lets main be lower than its content.
    Without this, a long list makes main higher than the screen and the whole page scrolls. */
   grid-template-rows: minmax(0, 1fr);
@@ -17,6 +20,11 @@
 app-sidebar {
   background: var(--bg-deep);
   border-right: 1px solid var(--border);
+}
+
+/* Only used on a narrow screen, see @media below. */
+.sidebar-backdrop {
+  display: none;
 }
 
 /* Everything to the right of the sidebar: the page header with the content below it. */
@@ -52,8 +60,40 @@ app-page-header {
 /* Read this as: "only if the whole window is 85rem wide or narrower".
    85rem = 85 x the font size (now 16px) = 1360px. Around that width the four lists get too narrow
    for their title and countdown, so the space around the page gets smaller: normally 2rem, now 1rem.
-   Let the sidebar collapse at this same width later, so everything changes at once. */
+   The sidebar collapses at this same width, so everything changes at once.
+   Keep 85rem the same as in page-header.component.css: there the menu button appears. */
 @media (max-width: 85rem) {
+  :host {
+    /* The sidebar no longer takes up a column, so main gets the full width. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  app-sidebar {
+    display: none;
+  }
+
+  app-sidebar.is-open {
+    display: block;
+    /* fixed = measured from the window. It floats above the page, so the lists do not move. */
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    overflow-y: auto;
+    /* A higher number is in front: the sidebar is above the backdrop. */
+    z-index: 2;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    /* Short for top, right, bottom and left: 0, so the whole window. */
+    inset: 0;
+    background: rgb(0 0 0 / 0.5);
+    z-index: 1;
+  }
+
   main {
     padding: 1rem;
   }
