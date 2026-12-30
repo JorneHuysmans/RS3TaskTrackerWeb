@@ -106,3 +106,9 @@
 .task-row.is-completed .edit-icon {
   border-left-color: var(--moss-deep);
 }
+
+/* Overrides the default size and line thickness of the icon, see icon.component.css. */
+app-icon {
+  width: 1rem;
+  stroke-width: 2;
+}

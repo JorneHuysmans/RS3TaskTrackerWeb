@@ -1,17 +1,26 @@
+/* :host = the <app-icon> tag itself. The size and the line thickness are set here and not on the svg,
+     because another component can style the tag, but not the svg inside it.
+     These are the default values. To change them for one place, set these two properties in the css of
+     the component that uses the icon:
+       app-icon {
+         width: 1rem;       = the size, the height follows by itself
+         stroke-width: 2;   = the line thickness, a small icon needs thicker lines to stay clear
+       } */
 :host {
+  width: 1.375rem;
+  stroke-width: 1.6;
   display: flex;
   /* Never get narrower when there is too little room. */
   flex-shrink: 0;
 }
 
 svg {
-  width: 1.375rem;
-  height: 1.375rem;
+  /* As wide as <app-icon>. The height follows by itself, because the viewBox is a square. */
+  width: 100%;
   /* Only draw the lines, do not fill the shape. */
   fill: none;
   /* currentColor = the text color of the element around the icon, so the icon follows it, e.g. on hover. */
   stroke: currentColor;
-  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }

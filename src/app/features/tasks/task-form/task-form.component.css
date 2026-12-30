@@ -88,6 +88,12 @@ textarea {
   color: var(--text);
 }
 
+/* Overrides the default size and line thickness of the icon, see icon.component.css. */
+app-icon {
+  width: 1rem;
+  stroke-width: 2;
+}
+
 .cancel-button {
   background: transparent;
   color: var(--text-dim);

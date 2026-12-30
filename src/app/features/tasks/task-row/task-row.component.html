@@ -4,20 +4,8 @@
     <span class="task-notes">{{ taskItem().notes }}</span>
   </button>
   <button type="button" class="edit-button" aria-label="Edit task" (click)="onEditClick()">
-    <!-- Pencil. An svg with currentColor gets the text color of the button, an emoji always keeps its own colors. -->
     <span class="edit-icon">
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M4 20l1-5L16 4l4 4L9 19z M13 7l4 4" />
-      </svg>
+      <app-icon shape="pencil" />
     </span>
   </button>
 </div>

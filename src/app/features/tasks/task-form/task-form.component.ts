@@ -1,9 +1,10 @@
 import { afterNextRender, Component, ElementRef, input, linkedSignal, output, viewChild } from '@angular/core';
 import { TaskFormValue } from '../../../models/task-item.model';
 import { form, FormField, required, validate } from '@angular/forms/signals';
+import { IconComponent } from '../../../shared/icon/icon.component';
 
 @Component({
-  imports: [FormField],
+  imports: [FormField, IconComponent],
   selector: 'app-task-form',
   styleUrl: './task-form.component.css',
   templateUrl: './task-form.component.html',
