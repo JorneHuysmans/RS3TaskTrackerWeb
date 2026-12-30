@@ -61,17 +61,25 @@ export class AppStateService {
   }
 
   toggleTask(id: string): void {
-    this.updateAllLists((tasks) =>
-      tasks.map((task) =>
-        task.id === id
-          ? {
-              ...task,
-              isCompleted: !task.isCompleted,
-              lastCompletedAt: task.isCompleted ? task.lastCompletedAt : new Date().toISOString(),
-            }
-          : task,
-      ),
-    );
+    this.updateAllLists((tasks) => {
+      const toggledTask = tasks.find((task) => task.id === id);
+      // This runs for all four lists, but the task is only in one of them.
+      if (!toggledTask) {
+        return tasks;
+      }
+
+      // Reopened: move the task to the end, so it becomes the last of the open tasks.
+      // Otherwise it would jump back to the place where it was before it was completed.
+      if (toggledTask.isCompleted) {
+        const otherTasks = tasks.filter((task) => task.id !== id);
+        return [...otherTasks, { ...toggledTask, isCompleted: false }];
+      }
+
+      // Completed: keep its place in the list. task-panel shows completed tasks at the bottom.
+      return tasks.map((task) =>
+        task.id === id ? { ...task, isCompleted: true, lastCompletedAt: new Date().toISOString() } : task,
+      );
+    });
   }
 
   countTasks(categories: TaskCategory[]): { completed: number; total: number } {

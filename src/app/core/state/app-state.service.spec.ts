@@ -110,6 +110,40 @@ describe('AppStateService', () => {
     expect(service.appState().dailies[0]).toMatchObject({ isCompleted: false, lastCompletedAt: checkedAt });
   });
 
+  it('moves a task to the end of its list when it is reopened', async () => {
+    // Arrange
+    const completed = { isCompleted: true, lastCompletedAt: '2026-12-22T08:00:00.000Z' };
+    const savedState = createState({
+      lastResetCheck: '2026-12-22T09:00:00.000Z',
+      dailies: [createTask({ id: 'a', ...completed }), createTask({ id: 'b' }), createTask({ id: 'c' })],
+      weeklies: [createTask({ id: 'd' }), createTask({ id: 'e' })],
+    });
+    const service = await openApp('2026-12-22T10:00:00Z', savedState);
+
+    // Act
+    service.toggleTask('a');
+
+    // Assert: also saved, and the other list did not change.
+    expect(service.appState().dailies.map((task) => task.id)).toEqual(['b', 'c', 'a']);
+    expect(storage.savedStates[0].dailies.map((task) => task.id)).toEqual(['b', 'c', 'a']);
+    expect(service.appState().weeklies.map((task) => task.id)).toEqual(['d', 'e']);
+  });
+
+  it('keeps the place of a task in its list when it is completed', async () => {
+    // Arrange
+    const savedState = createState({
+      lastResetCheck: '2026-12-22T09:00:00.000Z',
+      dailies: [createTask({ id: 'a' }), createTask({ id: 'b' })],
+    });
+    const service = await openApp('2026-12-22T10:00:00Z', savedState);
+
+    // Act
+    service.toggleTask('a');
+
+    // Assert
+    expect(service.appState().dailies.map((task) => task.id)).toEqual(['a', 'b']);
+  });
+
   it('deletes only the given task and saves', async () => {
     // Arrange
     const daily1 = createTask({ id: 'delete' });
