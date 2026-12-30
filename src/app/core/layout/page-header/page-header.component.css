@@ -44,3 +44,12 @@ p{
     margin: 0;
     color: var(--text-dim);
 }
+
+/* On a narrow screen the subtitle can take up two lines. With baseline only its first line is level
+   with the title, so here the middles are aligned: button, title and subtitle. */
+@media (max-width: 45rem) {
+  :host {
+    align-items: center;
+    gap: 1rem;
+  }
+}

@@ -13,6 +13,8 @@
   color: var(--text-dim);
   border: 1px solid var(--border);
   font-size: 0.75rem;
+  /* Never breaks the text into two lines. */
+  white-space: nowrap;
 }
 
 /* The dot. ::before adds an extra element inside <app-countdown>, before its content.

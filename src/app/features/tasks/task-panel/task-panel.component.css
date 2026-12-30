@@ -6,7 +6,9 @@
 }
 
 app-card {
-  max-width: 48rem;
+  /* Not too wide, otherwise the title and notes are far apart. The overview sets --card-max-width to none
+     (see tasks-page), on the other pages it does not exist and the 48rem after the comma is used. */
+  max-width: var(--card-max-width, 48rem);
   /* The normal sizes, for a list with enough room. A narrow list makes some of them smaller,
      at the bottom of this file. They are here and not on :host, because :host is the element
      that is measured, and that one can't be changed by its own @container.
@@ -29,9 +31,12 @@ app-card {
 
 .panel-header {
   display: flex;
+  /* Safety net for a very long title: the countdown then goes below it as a whole. */
+  flex-wrap: wrap;
+  gap: 0.5rem;
   justify-content: space-between;
   margin-bottom: 12px;
-  align-items: baseline;
+  align-items: center;
 }
 
 .panel-header h2 {
@@ -186,5 +191,15 @@ app-card {
     --task-padding-x: 0.5rem;
     /* Normally 1.125rem (see card.component.css): the rows come closer to the edge of the card. */
     padding: 0.75rem;
+  }
+}
+
+/* The countdown goes below the title. In the overview all lists are equally wide,
+   so they all change at the same moment.
+   18rem = the longest title and countdown just fit next to each other. */
+@container (max-width: 18rem) {
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

@@ -2,7 +2,7 @@
    1. Normally all lists are below each other, in one column. That always fits, also on a phone.
    2. Is there enough room? Then the overview puts the four lists next to each other.
 
-   Sizes are in rem: 1rem = the font size of the page (now 16px). So 56rem = 56 x that font size. */
+   Sizes are in rem: 1rem = the font size of the page (now 16px). So 66rem = 66 x that font size. */
 
 :host {
   display: block;
@@ -26,14 +26,22 @@
   padding: 1rem;
 }
 
-/* Read this as: "only if :host is 56rem wide or wider, also use the css between these braces".
+/* The overview: below each other, the lists take the full width. The card in task-panel reads this variable.
+   Next to each other they still stay within 48rem, because the columns below have that maximum. */
+.panel-grid.is-overview {
+  --card-max-width: none;
+}
+
+/* Read this as: "only if :host is 66rem wide or wider, also use the css between these braces".
    It looks at the room for the lists and not at the whole window: the sidebar is not included.
-   Is there less room? Then the browser skips this block, and the one column from above stays. */
-@container (min-width: 56rem) {
+   Is there less room? Then the browser skips this block, and the one column from above stays.
+   Do not make it more than 66rem: with the sidebar open, a window just above 85rem (see app.css) has
+   only that much room, and the lists would go below each other there. */
+@container (min-width: 66rem) {
   /* Only the overview: is-overview is set in the html when there is more than one list.
      Four columns, so the four lists come next to each other. Every column is equally wide:
      - 0: they may shrink as far as needed, so all four always fit.
-     - 48rem: they never get wider than this, the same maximum as the card in task-panel. */
+     - 48rem: they never get wider than this, the same maximum as the card in task-panel on a page with one list. */
   .panel-grid.is-overview {
     grid-template-columns: repeat(4, minmax(0, 48rem));
   }
