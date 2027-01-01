@@ -1,0 +1,8 @@
+{
+  "name": "rs3tasks",
+  "compatibility_date": "2027-01-01",
+  "assets": {
+    "directory": "./dist/rs3-task-tracker-web/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
