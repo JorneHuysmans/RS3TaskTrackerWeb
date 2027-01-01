@@ -36,6 +36,9 @@ live countdown tot de volgende reset.
   Claude zegt wel kort wat ik moet nakijken, en dat het nog niet getest is.
 - **Claude zegt het als er tests ontbreken**, ten laatste voor een commit: welke en waarom. Vooral voor logica (services, berekeningen, validatie),
   niet voor kleuren en layout.
+- **Werken gebeurt op `development`**, met zoveel commits en pushes als nodig. `main` is wat online staat: Cloudflare bouwt bij elke push naar `main`.
+  - Claude commit nooit rechtstreeks op `main`. Staat `main` open, dan zegt Claude dat eerst.
+  - `development` gaat pas naar `main` als er een nieuwe versie klaar is (feature of bugfix), en enkel als ik het vraag. De versie wordt eerst op `development` verhoogd.
 - Antwoord in het Nederlands.
 
 ## Dataopslag (beslist)
