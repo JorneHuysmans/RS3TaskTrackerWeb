@@ -1,7 +1,9 @@
 <button type="button" class="menu-button" aria-label="Open menu" (click)="menuClick.emit()">
   <app-icon shape="menu" />
 </button>
-<h1>{{ heading() }}</h1>
-@if (subtitle()) {
-  <p>{{ subtitle() }}</p>
-}
+<div class="title-container">
+  <h1>{{ heading() }}</h1>
+  @if (subtitle()) {
+    <p>{{ subtitle() }}</p>
+  }
+</div>

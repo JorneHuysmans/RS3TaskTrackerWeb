@@ -1,19 +1,16 @@
 /* :host = the <app-page-header> element itself, so the box around the h1 and p.
    The styles in this file only apply to this component, not to an h1 or p elsewhere. */
 :host {
-    /* Puts the children (h1 and p) next to each other. */
-    display: flex;
-    gap: 1.75rem;
-    /* Aligns the line the letters stand on, so the big and small text look level.
-       flex-end would align the boxes, which have extra space below the letters. */
-    align-items: baseline;
-    padding: 1rem;
+  /* Puts the children (button (if shown) and title-container) next to each other. */
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem;
 }
 
 .menu-button {
   /* Hidden on a wide screen, because the sidebar is always visible there. */
   display: none;
-  align-self: center;
   padding: 0.5rem;
   color: var(--text-dim);
   background: transparent;
@@ -27,6 +24,17 @@
   background: var(--surface);
 }
 
+.title-container {
+  display: flex;
+  /* What does not fit goes to the next line. Without this, everything is squeezed onto one line. */
+  flex-wrap: wrap;
+  /* Aligns the line the letters stand on, so the big and small text look level.
+       flex-end would align the boxes, which have extra space below the letters. */
+  align-items: baseline;
+  /* First the space between the lines, then between the children. */
+  gap: 0.25rem 1.75rem;
+}
+
 /* Keep 85rem the same as in app.css: there the sidebar collapses. A css variable does not work in @media. */
 @media (max-width: 85rem) {
   .menu-button {
@@ -35,21 +43,12 @@
 }
 
 h1 {
-    margin: 0;
-    color: var(--gold);
-    font-family: var(--title-font);
+  margin: 0;
+  color: var(--gold);
+  font-family: var(--title-font);
 }
 
-p{
-    margin: 0;
-    color: var(--text-dim);
-}
-
-/* On a narrow screen the subtitle can take up two lines. With baseline only its first line is level
-   with the title, so here the middles are aligned: button, title and subtitle. */
-@media (max-width: 45rem) {
-  :host {
-    align-items: center;
-    gap: 1rem;
-  }
+p {
+  margin: 0;
+  color: var(--text-dim);
 }
